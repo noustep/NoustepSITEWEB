@@ -25,6 +25,9 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm run build
+        env:
+          # Le dépôt NoustepWEBapp sert le site de test : il ne doit pas être indexé.
+          SITE_ENV: ${{ github.event.repository.name == 'NoustepWEBapp' && 'test' || 'production' }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
