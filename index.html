@@ -2,6 +2,14 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
+    <!-- [Pré-rendu] Les robots sans JavaScript (IA) lisent le HTML pré-généré. Les navigateurs, eux,
+         masquent ce HTML jusqu'à l'affichage de l'application (dans la bonne langue), comme avant. -->
+    <style>html.js-boot #root{visibility:hidden}</style>
+    <script>
+      document.documentElement.classList.add("js-boot");
+      setTimeout(function () { document.documentElement.classList.remove("js-boot"); }, 4000);
+    </script>
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Noustep – Temps de parcours en aéroport et conseils de voyageurs</title>
     <meta

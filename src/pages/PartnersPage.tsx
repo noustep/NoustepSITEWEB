@@ -37,7 +37,7 @@ const partnersCopy = {
       {
         number: "03",
         title: "Dans la Newsletter",
-        subtitle: "Avec 50 % de taux d'ouverture",
+        subtitle: "Avec 35 % de taux d'ouverture",
         description: "Une audience fidèle et attentive, touchée directement dans sa boîte mail chaque mois.",
       },
     ],
@@ -70,7 +70,7 @@ const partnersCopy = {
       {
         number: "03",
         title: "En la Newsletter",
-        subtitle: "50 % de tasa de apertura",
+        subtitle: "35 % de tasa de apertura",
         description: "Una audiencia fiel y atenta, alcanzada directamente en su bandeja de entrada cada mes.",
       },
     ],
@@ -103,7 +103,7 @@ const partnersCopy = {
       {
         number: "03",
         title: "Na Newsletter",
-        subtitle: "Newsletter mensal — 50 % de taxa de abertura",
+        subtitle: "Newsletter mensal — 35 % de taxa de abertura",
         description: "Um público fiel e atento, alcançado diretamente na sua caixa de correio todos os meses.",
       },
     ],
@@ -136,7 +136,7 @@ const partnersCopy = {
       {
         number: "03",
         title: "Im Newsletter",
-        subtitle: "Monatlicher Newsletter — 50 % Öffnungsrate",
+        subtitle: "Monatlicher Newsletter — 35 % Öffnungsrate",
         description: "Ein treues und aufmerksames Publikum, jeden Monat direkt im Posteingang erreicht.",
       },
     ],
@@ -169,7 +169,7 @@ const partnersCopy = {
       {
         number: "03",
         title: "Nella Newsletter",
-        subtitle: "Newsletter mensile — 50 % di tasso di apertura",
+        subtitle: "Newsletter mensile — 35 % di tasso di apertura",
         description: "Un pubblico fedele e attento, raggiunto direttamente nella sua casella di posta ogni mese.",
       },
     ],
@@ -202,7 +202,7 @@ const partnersCopy = {
       {
         number: "03",
         title: "In the Newsletter",
-        subtitle: "50% open rate",
+        subtitle: "35% open rate",
         description: "A loyal and attentive audience, reached directly in their inbox every month.",
       },
     ],

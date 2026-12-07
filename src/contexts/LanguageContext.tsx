@@ -31,6 +31,13 @@ const detectInitialLanguage = (): Language => {
     return savedLanguage;
   }
 
+  // [SEO] Robots des moteurs de recherche et des IA : toujours le français, langue principale du site.
+  // (Googlebot se présente comme un navigateur en-US : sans cette règle, il indexerait la version anglaise.)
+  const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
+  if (/bot|crawl|spider|slurp|googlebot|bingbot|gptbot|chatgpt|oai-searchbot|claudebot|claude-web|anthropic|perplexity|applebot|duckduck|yandex|baiduspider|facebookexternalhit|twitterbot|linkedinbot|google-extended|ccbot|bytespider|amazonbot|noustep-prerender/i.test(ua)) {
+    return 'fr';
+  }
+
   // Auto-detect from browser language
   const browserLang = (navigator.language || (navigator as any).userLanguage || '').toLowerCase();
   if (browserLang.startsWith('fr')) return 'fr';
@@ -52,8 +59,10 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   });
 
   // Load translations when language changes (instant from preloaded map)
+  // [SEO] L'attribut lang de la page suit la langue affichée.
   useEffect(() => {
     setTranslations(TRANSLATIONS_MAP[language] || {});
+    document.documentElement.lang = language;
   }, [language]);
 
   const setLanguage = (lang: Language) => {

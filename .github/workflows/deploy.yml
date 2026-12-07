@@ -28,6 +28,9 @@ jobs:
         env:
           # Le dépôt de test (nom contenant « test », ou l'ancien nom NoustepWEBapp) ne doit pas être indexé.
           SITE_ENV: ${{ (contains(github.event.repository.name, 'test') || github.event.repository.name == 'NoustepWEBapp') && 'test' || 'production' }}
+      # [Pré-rendu] HTML lisible par les robots qui n'exécutent pas JavaScript (IA)
+      - run: npm i --no-save --ignore-scripts playwright@1.49.1 && npx playwright install --with-deps chromium
+      - run: node scripts/prerender.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
