@@ -444,7 +444,9 @@ const LandingPage = () => {
   const stickyTrackRef = useRef<HTMLDivElement>(null);
   // Progression du scroll dans la piste épinglée : 0 (début) → 1 (fin, libération)
   const [stickyProgress, setStickyProgress] = useState(0);
-  const [reduceMotion, setReduceMotion] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
   // [Section 2 — un seul bloc] On n'affiche qu'une seule mise en page (mobile OU ordi)
   // pour que les 3 fonctionnalités n'existent qu'une fois dans la page.
   const [isDesktop, setIsDesktop] = useState(
@@ -453,6 +455,17 @@ const LandingPage = () => {
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 768px)");
     const onChange = () => setIsDesktop(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+  // [Sticky Scroll mobile] Écran trop bas (téléphone à l'horizontale) : l'effet serait illisible,
+  // on garde alors la mise en page empilée.
+  const [isShortScreen, setIsShortScreen] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(max-height: 560px)").matches,
+  );
+  useEffect(() => {
+    const mq = window.matchMedia("(max-height: 560px)");
+    const onChange = () => setIsShortScreen(mq.matches);
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
   }, []);
@@ -908,8 +921,78 @@ const LandingPage = () => {
             className="relative rounded-3xl md:rounded-[2.5rem] bg-landing-mist pt-8 pb-16 md:pt-0 md:pb-24"
             aria-label={language === "it" ? "Applicazione Noustep" : "Noustep application"}
           >
-            {/* [Sticky Scroll section 2] Version mobile/tablette : mise en page d'origine, inchangée (masquée sur ordi) */}
-            {!isDesktop && (
+            {/* [Sticky Scroll mobile] Version mobile épinglée : même mécanique que l'ordi (progression du scroll,
+              pellicule verticale), sur une colonne. Texte de l'écran en cours au-dessus, écran de l'app dessous,
+              3 points de progression en bas. Repli sur la mise en page empilée si « Réduire les animations »
+              est activé ou si l'écran est trop bas. */}
+            {!isDesktop && !reduceMotion && !isShortScreen && (
+            <div ref={stickyTrackRef} className="md:hidden relative -mt-8 h-[250svh]">
+              <div className="sticky top-0 flex h-svh flex-col pt-[4.75rem] pb-5 px-5">
+                <h2 className="font-landing font-bold text-landing-black text-xl text-center mb-3">
+                  {appSectionTitle}
+                </h2>
+
+                {/* Les 3 textes sont superposés dans la même cellule : la hauteur réservée est celle du plus
+                  long, donc rien ne saute quand le texte change. */}
+                <ol className="grid mb-3">
+                  {appSlides.map((slide, index) => {
+                    // Fondu net : le texte sortant disparaît avant que le suivant apparaisse (jamais deux textes lisibles à moitié)
+                    const visibility = Math.min(1, Math.max(0, (0.45 - Math.abs(filmOffset - index)) / 0.2));
+                    return (
+                      <li
+                        key={slide.key}
+                        className="[grid-area:1/1] flex flex-col items-center justify-end"
+                        style={{ opacity: visibility }}
+                        aria-hidden={visibility < 0.5 ? true : undefined}
+                        aria-current={visibility > 0.5 ? "step" : undefined}
+                      >
+                        <p className="font-landing font-bold uppercase tracking-wide text-landing-black text-base text-center mb-1">
+                          {slide.title}
+                        </p>
+                        <p className="text-landing-black text-[15px] font-medium text-center leading-snug max-w-[340px]">
+                          {slide.caption}
+                        </p>
+                      </li>
+                    );
+                  })}
+                </ol>
+
+                {/* Cadre de l'écran : prend toute la hauteur restante, au format 9/16 */}
+                <div className="flex min-h-0 flex-1 justify-center">
+                  <div className="relative h-full max-w-full aspect-[9/16] overflow-hidden">
+                    {appSlides.map((slide, index) => (
+                      <img
+                        key={slide.key}
+                        src={slide.src}
+                        alt={slide.alt}
+                        aria-hidden={Math.abs(filmOffset - index) > 0.5 ? true : undefined}
+                        className="absolute inset-0 h-full w-full object-contain will-change-transform"
+                        style={{
+                          transform: `translateY(calc(${(index - filmOffset) * 100}% + ${(index - filmOffset) * 2}rem))`,
+                        }}
+                        loading="lazy"
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                {/* Indicateur de progression : le point de l'écran en cours s'allonge */}
+                <div className="mt-3 flex justify-center gap-2" aria-hidden="true">
+                  {appSlides.map((slide, index) => (
+                    <span
+                      key={slide.key}
+                      className={`h-2 rounded-full transition-all duration-300 ${
+                        Math.round(filmOffset) === index ? "w-6 bg-landing-black" : "w-2 bg-landing-black/25"
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+            )}
+
+            {/* [Sticky Scroll section 2] Version mobile empilée (repli : animations réduites ou écran trop bas) */}
+            {!isDesktop && (reduceMotion || isShortScreen) && (
             <div className="md:hidden mx-auto max-w-7xl px-5 md:px-10">
               <h2 className="font-landing font-bold text-landing-black text-xl md:text-3xl text-center mb-10 md:mb-14">
                 {appSectionTitle}
