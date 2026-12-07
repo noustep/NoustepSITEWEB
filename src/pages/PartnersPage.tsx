@@ -214,70 +214,65 @@ const partnersCopy = {
 
 type PartnersLang = keyof typeof partnersCopy;
 
-// [Page /partners] Témoignages BtoB : marques anonymisées (pas de logo), textes localisés
+// [Page /partners] 3 blocs : 2 témoignages clients anonymisés (pas de logo) + 1 cas d'usage,
+// présenté comme un exemple (étiquette, sans guillemets) et non comme un témoignage. Textes localisés.
 const brandTints = ["bg-landing-blush", "bg-landing-butter", "bg-landing-mint-soft", "bg-landing-sky-soft", "bg-landing-lilac"];
 const brandTestimonials = {
   fr: {
     title: "Ils ont embarqué avec nous",
+    caseTag: "Cas d'usage",
     items: [
-      ["Marque de bagagerie", "Notre format natif dans l'appli a touché des voyageurs au moment exact où ils pensent à leurs valises."],
-      ["Marque d'hôtellerie", "Une audience qualifiée, déjà en voyage : nos réservations depuis Noustep ont dépassé nos attentes."],
-      ["Marque de Taxis", "Être visible à l'arrivée des vols, c'est exactement là que nos clients ont besoin de nous."],
-      ["Marque d'eSIM", "La newsletter et les vidéos Instagram ont généré un vrai pic d'activations avant les départs."],
       ["Marque d'accessoire de voyage", "Une équipe réactive et des formats qui s'intègrent naturellement à l'expérience des voyageurs."],
+      ["Entreprise — Direction des ressources humaines", "Proposer Noustep à nos équipes, pour leurs déplacements professionnels comme pour leurs voyages personnels, réduit leur charge mentale à l'aéroport. Pour nous, c'est aussi moins de retards et de frais imprévus."],
+      ["Service client d'une marque du voyage", "Bagage abîmé, retard, question sur un produit : Noustep oriente le voyageur vers la bonne solution au bon moment, avec des conseils de prévention signés par la marque avant le départ. Résultat attendu : moins de contacts au service client et un lien durable entre deux achats.", "case"],
     ],
   },
   en: {
     title: "They came on board with us",
+    caseTag: "Use case",
     items: [
-      ["Luggage brand", "Our native in-app format reached travellers at the exact moment they think about their bags."],
-      ["Hospitality brand", "A qualified audience already on the move: bookings from Noustep exceeded our expectations."],
-      ["Taxi brand", "Being visible when flights land is exactly where our customers need us."],
-      ["eSIM brand", "The newsletter and Instagram videos drove a real spike in activations before departures."],
       ["Travel accessories brand", "A responsive team and formats that fit naturally into the traveller experience."],
+      ["Company — Human resources", "Offering Noustep to our teams, for business trips as well as personal travel, eases their mental load at the airport. For us, it also means fewer delays and unexpected costs."],
+      ["Customer service of a travel brand", "Damaged bag, delay, product question: Noustep guides travellers to the right solution at the right moment, with prevention tips signed by the brand before departure. Expected result: fewer customer service contacts and a lasting relationship between purchases.", "case"],
     ],
   },
   es: {
     title: "Embarcaron con nosotros",
+    caseTag: "Caso de uso",
     items: [
-      ["Marca de equipaje", "Nuestro formato nativo en la app llegó a los viajeros justo cuando piensan en sus maletas."],
-      ["Marca hotelera", "Una audiencia cualificada y ya de viaje: las reservas desde Noustep superaron nuestras expectativas."],
-      ["Marca de taxis", "Ser visibles a la llegada de los vuelos es justo donde nuestros clientes nos necesitan."],
-      ["Marca de eSIM", "La newsletter y los vídeos de Instagram generaron un verdadero pico de activaciones antes de las salidas."],
       ["Marca de accesorios de viaje", "Un equipo ágil y formatos que se integran de forma natural en la experiencia del viajero."],
+      ["Empresa — Recursos humanos", "Ofrecer Noustep a nuestros equipos, tanto para sus viajes de trabajo como personales, reduce su carga mental en el aeropuerto. Para nosotros, también supone menos retrasos y gastos imprevistos."],
+      ["Atención al cliente de una marca de viajes", "Equipaje dañado, retraso, duda sobre un producto: Noustep orienta al viajero hacia la solución adecuada en el momento oportuno, con consejos de prevención firmados por la marca antes de la salida. Resultado esperado: menos contactos con atención al cliente y una relación duradera entre compras.", "case"],
     ],
   },
   pt: {
     title: "Embarcaram connosco",
+    caseTag: "Caso de uso",
     items: [
-      ["Marca de bagagem", "O nosso formato nativo na app chegou aos viajantes no momento exato em que pensam nas malas."],
-      ["Marca de hotelaria", "Um público qualificado e já em viagem: as reservas vindas da Noustep superaram as expectativas."],
-      ["Marca de táxis", "Estar visível na chegada dos voos é exatamente onde os nossos clientes precisam de nós."],
-      ["Marca de eSIM", "A newsletter e os vídeos do Instagram geraram um verdadeiro pico de ativações antes das partidas."],
       ["Marca de acessórios de viagem", "Uma equipa reativa e formatos que se integram naturalmente na experiência dos viajantes."],
+      ["Empresa — Recursos humanos", "Oferecer a Noustep às nossas equipas, tanto nas viagens de trabalho como nas pessoais, reduz a sua carga mental no aeroporto. Para nós, significa também menos atrasos e despesas imprevistas."],
+      ["Apoio ao cliente de uma marca de viagens", "Bagagem danificada, atraso, dúvida sobre um produto: a Noustep orienta o viajante para a solução certa no momento certo, com conselhos de prevenção assinados pela marca antes da partida. Resultado esperado: menos contactos com o apoio ao cliente e uma relação duradoura entre compras.", "case"],
     ],
   },
   de: {
     title: "Sie sind mit uns an Bord gegangen",
+    caseTag: "Anwendungsfall",
     items: [
-      ["Gepäckmarke", "Unser natives In-App-Format erreichte Reisende genau dann, wenn sie an ihr Gepäck denken."],
-      ["Hotelmarke", "Eine qualifizierte Zielgruppe, schon unterwegs: Die Buchungen über Noustep übertrafen unsere Erwartungen."],
-      ["Taximarke", "Bei der Landung sichtbar zu sein ist genau dort, wo unsere Kunden uns brauchen."],
-      ["eSIM-Marke", "Newsletter und Instagram-Videos sorgten vor den Abflügen für einen echten Aktivierungsschub."],
       ["Marke für Reisezubehör", "Ein reaktionsschnelles Team und Formate, die sich natürlich ins Reiseerlebnis einfügen."],
+      ["Unternehmen — Personalabteilung", "Wenn wir Noustep unseren Teams für Dienstreisen und private Reisen anbieten, sinkt ihre mentale Belastung am Flughafen. Für uns bedeutet das auch weniger Verspätungen und unvorhergesehene Kosten."],
+      ["Kundenservice einer Reisemarke", "Beschädigtes Gepäck, Verspätung, Produktfrage: Noustep führt Reisende im richtigen Moment zur passenden Lösung, mit Präventionstipps der Marke schon vor dem Abflug. Erwartetes Ergebnis: weniger Kundenservice-Anfragen und eine dauerhafte Bindung zwischen zwei Käufen.", "case"],
     ],
   },
   it: {
     title: "Sono saliti a bordo con noi",
+    caseTag: "Caso d'uso",
     items: [
-      ["Marchio di valigeria", "Il nostro formato nativo nell'app ha raggiunto i viaggiatori proprio quando pensano alle valigie."],
-      ["Marchio alberghiero", "Un pubblico qualificato e già in viaggio: le prenotazioni da Noustep hanno superato le aspettative."],
-      ["Marchio di taxi", "Essere visibili all'arrivo dei voli è esattamente dove i nostri clienti hanno bisogno di noi."],
-      ["Marchio di eSIM", "La newsletter e i video Instagram hanno generato un vero picco di attivazioni prima delle partenze."],
       ["Marchio di accessori da viaggio", "Un team reattivo e formati che si integrano in modo naturale nell'esperienza dei viaggiatori."],
+      ["Azienda — Risorse umane", "Offrire Noustep ai nostri team, sia per le trasferte di lavoro sia per i viaggi personali, riduce il loro carico mentale in aeroporto. Per noi significa anche meno ritardi e spese impreviste."],
+      ["Servizio clienti di un marchio di viaggi", "Bagaglio danneggiato, ritardo, domanda su un prodotto: Noustep indirizza il viaggiatore verso la soluzione giusta al momento giusto, con consigli di prevenzione firmati dal marchio prima della partenza. Risultato atteso: meno contatti con il servizio clienti e un legame duraturo tra un acquisto e l'altro.", "case"],
     ],
   },
-};
+} as const;
 
 // [Page /partners] Ordre demandé : 1) formats pubs dans l'app, 2) vidéos Instagram, 3) Newsletter
 const partnerVideos = [partnersAppFormatsVideo.url, partnersInstagramVideo.url, partnersNewsletterVideo.url];
@@ -403,12 +398,22 @@ const PartnersPage = () => {
             {brands.title}
           </h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 md:gap-6">
-            {brands.items.map(([brand, quote], i) => (
-              <figure key={brand} className={`flex flex-col rounded-2xl p-6 md:p-8 ${brandTints[i % brandTints.length]}`}>
-                <blockquote className="text-base leading-snug text-landing-black md:text-lg">« {quote} »</blockquote>
-                <figcaption className="mt-auto pt-5 font-bold text-landing-black">{brand}</figcaption>
-              </figure>
-            ))}
+            {brands.items.map(([brand, quote, kind], i) =>
+              kind === "case" ? (
+                <article key={brand} className={`flex flex-col rounded-2xl p-6 md:p-8 ${brandTints[i % brandTints.length]}`}>
+                  <span className="mb-3 self-start rounded-full bg-landing-black px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
+                    {brands.caseTag}
+                  </span>
+                  <p className="text-base leading-snug text-landing-black md:text-lg">{quote}</p>
+                  <p className="mt-auto pt-5 font-bold text-landing-black">{brand}</p>
+                </article>
+              ) : (
+                <figure key={brand} className={`flex flex-col rounded-2xl p-6 md:p-8 ${brandTints[i % brandTints.length]}`}>
+                  <blockquote className="text-base leading-snug text-landing-black md:text-lg">« {quote} »</blockquote>
+                  <figcaption className="mt-auto pt-5 font-bold text-landing-black">{brand}</figcaption>
+                </figure>
+              ),
+            )}
           </div>
         </section>
       </main>
