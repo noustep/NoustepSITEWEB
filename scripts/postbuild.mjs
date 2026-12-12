@@ -54,7 +54,6 @@ console.log(`postbuild : ${routes.length} pages + 404 + redirection prêtes`);
   var destination = estIos ? ${JSON.stringify(ios)} : estAndroid ? ${JSON.stringify(android)} : "https://noustep.com/";
   var parti = false;
   function partir() { if (!parti) { parti = true; location.replace(destination); } }
-  setTimeout(partir, 400); // on n'attend jamais plus de 0,4 s
   // Boutons de secours : seulement si le store ne s'est pas ouvert tout seul.
   setTimeout(function () { document.getElementById("secours").style.display = "block"; }, 3000);
   try {
@@ -63,8 +62,9 @@ console.log(`postbuild : ${routes.length} pages + 404 + redirection prêtes`);
       headers: { apikey: ${JSON.stringify(supabaseKey)}, Authorization: "Bearer " + ${JSON.stringify(supabaseKey)},
                  "Content-Type": "application/json", Prefer: "return=minimal" },
       body: JSON.stringify({ compte: ${JSON.stringify(compte)}, store: store })
-    }).then(partir, partir);
-  } catch (e) { partir(); }
+    }).catch(function () {});
+  } catch (e) {}
+  partir(); // on part tout de suite : « keepalive » finit d'envoyer le clic en arrière-plan
 })();
 </script>
 </body></html>`;
