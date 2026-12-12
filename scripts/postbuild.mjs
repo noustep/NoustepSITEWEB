@@ -37,11 +37,14 @@ console.log(`postbuild : ${routes.length} pages + 404 + redirection prêtes`);
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Noustep — télécharger l'app</title>
-<style>body{font-family:system-ui,sans-serif;text-align:center;padding:48px 20px;color:#111}a{display:block;margin:12px auto;max-width:260px;padding:12px;border-radius:10px;background:#00d48a;color:#000;text-decoration:none;font-weight:600}</style>
+<style>body{font-family:system-ui,sans-serif;text-align:center;padding:30vh 20px 0;color:#111;margin:0}img{width:56px;height:56px;border-radius:14px}p{margin:14px 0 0;color:#555}#secours{display:none;margin-top:24px}#secours a{display:block;margin:10px auto;max-width:260px;padding:12px;border-radius:10px;background:#00d48a;color:#000;text-decoration:none;font-weight:600}</style>
 </head><body>
-<p>Ouverture du store…</p>
+<img src="/noustep-favicon.png" alt="Noustep">
+<p>Ouverture…</p>
+<div id="secours">
 <a href="${ios}">App Store (iPhone)</a>
 <a href="${android}">Google Play (Android)</a>
+</div>
 <script>
 (function () {
   var ua = navigator.userAgent || "";
@@ -51,7 +54,9 @@ console.log(`postbuild : ${routes.length} pages + 404 + redirection prêtes`);
   var destination = estIos ? ${JSON.stringify(ios)} : estAndroid ? ${JSON.stringify(android)} : "https://noustep.com/";
   var parti = false;
   function partir() { if (!parti) { parti = true; location.replace(destination); } }
-  setTimeout(partir, 1200); // on n'attend jamais plus de 1,2 s
+  setTimeout(partir, 400); // on n'attend jamais plus de 0,4 s
+  // Boutons de secours : seulement si le store ne s'est pas ouvert tout seul.
+  setTimeout(function () { document.getElementById("secours").style.display = "block"; }, 3000);
   try {
     fetch(${JSON.stringify(supabaseUrl + "/rest/v1/link_clicks")}, {
       method: "POST", keepalive: true,
