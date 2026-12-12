@@ -19,6 +19,56 @@ mkdirSync("dist/fr/voyageurs", { recursive: true });
 writeFileSync("dist/fr/voyageurs/index.html", redirect);
 console.log(`postbuild : ${routes.length} pages + 404 + redirection prêtes`);
 
+// Liens en bio (noustep.com/go/<compte>) : voir scripts/liens-bio.mjs
+{
+  const { readFileSync } = await import("node:fs");
+  const { COMPTES, APPLE_APP_ID, APPLE_PROVIDER_TOKEN, ANDROID_PACKAGE } = await import("./liens-bio.mjs");
+  const client = readFileSync("src/integrations/supabase/client.ts", "utf8");
+  const supabaseUrl = client.match(/SUPABASE_URL\s*=\s*"([^"]+)"/)[1];
+  const supabaseKey = client.match(/SUPABASE_PUBLISHABLE_KEY\s*=\s*"([^"]+)"/)[1];
+
+  for (const compte of COMPTES) {
+    if (!/^[a-z0-9-]{1,40}$/.test(compte)) throw new Error(`Nom de compte invalide dans liens-bio.mjs : ${compte}`);
+    const etiquette = compte.replace(/-/g, "_");
+    const ios = `https://apps.apple.com/app/apple-store/id${APPLE_APP_ID}?pt=${APPLE_PROVIDER_TOKEN}&ct=${etiquette}&mt=8`;
+    const android = `https://play.google.com/store/apps/details?id=${ANDROID_PACKAGE}&referrer=${encodeURIComponent(`utm_source=${etiquette}&utm_campaign=bio`)}`;
+    const html = `<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Noustep — télécharger l'app</title>
+<style>body{font-family:system-ui,sans-serif;text-align:center;padding:48px 20px;color:#111}a{display:block;margin:12px auto;max-width:260px;padding:12px;border-radius:10px;background:#00d48a;color:#000;text-decoration:none;font-weight:600}</style>
+</head><body>
+<p>Ouverture du store…</p>
+<a href="${ios}">App Store (iPhone)</a>
+<a href="${android}">Google Play (Android)</a>
+<script>
+(function () {
+  var ua = navigator.userAgent || "";
+  var estIos = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var estAndroid = /Android/i.test(ua);
+  var store = estIos ? "ios" : estAndroid ? "android" : "autre";
+  var destination = estIos ? ${JSON.stringify(ios)} : estAndroid ? ${JSON.stringify(android)} : "https://noustep.com/";
+  var parti = false;
+  function partir() { if (!parti) { parti = true; location.replace(destination); } }
+  setTimeout(partir, 1200); // on n'attend jamais plus de 1,2 s
+  try {
+    fetch(${JSON.stringify(supabaseUrl + "/rest/v1/link_clicks")}, {
+      method: "POST", keepalive: true,
+      headers: { apikey: ${JSON.stringify(supabaseKey)}, Authorization: "Bearer " + ${JSON.stringify(supabaseKey)},
+                 "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({ compte: ${JSON.stringify(compte)}, store: store })
+    }).then(partir, partir);
+  } catch (e) { partir(); }
+})();
+</script>
+</body></html>`;
+    mkdirSync(`dist/go/${compte}`, { recursive: true });
+    writeFileSync(`dist/go/${compte}/index.html`, html);
+  }
+  console.log(`postbuild : ${COMPTES.length} liens en bio (/go/...) prêts`);
+}
+
 // Site de test (dépôt NoustepWEBapp → test.noustep.com) : invisible pour les moteurs de recherche.
 if (process.env.SITE_ENV === "test") {
   const { readdirSync, readFileSync, statSync } = await import("node:fs");
