@@ -99,13 +99,23 @@ console.log(`postbuild : ${routes.length} pages + 404 + redirection prêtes`);
 })();
 </script>
 </body></html>`;
+    // Comptes « vers le site » : pas de redirection (TikTok Android les bloque).
+    // La page EST la page d'accueil du site : on note le clic, puis on remet l'adresse sur « / » sans recharger.
+    let page = html;
+    if (versSite) {
+      const enregistrement = html.split("<script>")[1].split("</script>")[0]
+        .replace(/partir\(\); \/\/ on part tout de suite[^\n]*/, "history.replaceState(null, \"\", " + JSON.stringify(site.replace("https://noustep.com", "")) + ");")
+        .replace(/setTimeout\(function \(\) \{ document\.getElementById\("secours"\)[^\n]*\n/, "");
+      page = readFileSync("dist/index.html", "utf8").replace("<head>",
+        `<head><meta name="robots" content="noindex, nofollow"><script>${enregistrement}</script>`);
+    }
     mkdirSync(`dist/go/${compte}`, { recursive: true });
-    writeFileSync(`dist/go/${compte}/index.html`, html);
+    writeFileSync(`dist/go/${compte}/index.html`, page);
     for (const [courte, cible] of Object.entries(ADRESSES_COURTES)) {
       if (cible !== compte) continue;
       if (!/^[a-z0-9-]{1,40}$/.test(courte)) throw new Error(`Adresse courte invalide : ${courte}`);
       mkdirSync(`dist/${courte}`, { recursive: true });
-      writeFileSync(`dist/${courte}/index.html`, html);
+      writeFileSync(`dist/${courte}/index.html`, page);
     }
   }
   for (const cible of Object.values(ADRESSES_COURTES)) {
