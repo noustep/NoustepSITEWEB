@@ -114,27 +114,25 @@ console.log(`postbuild : ${routes.length} pages + 404 + redirection prêtes`);
       const envoyer = (bouton) => `fetch(${JSON.stringify(supabaseUrl + "/rest/v1/link_clicks")}, { method: "POST", keepalive: true,
       headers: { apikey: ${JSON.stringify(supabaseKey)}, Authorization: "Bearer " + ${JSON.stringify(supabaseKey)}, "Content-Type": "application/json", Prefer: "return=minimal" },
       body: JSON.stringify(Object.assign({ compte: ${JSON.stringify(compte)}, bouton: ${bouton} }, infos())) }).catch(function () {});`;
-      page = `<!doctype html>
-<html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Noustep — le Waze de l'aéroport</title>
-<style>
-body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#f6f7f6;color:#111;text-align:center}
-main{max-width:380px;margin:0 auto;padding:12vh 22px 40px}
-img{width:76px;height:76px;border-radius:20px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
-h1{font-size:24px;margin:16px 0 4px}p{margin:0 0 28px;color:#555}
-a{display:block;margin:0 0 14px;padding:17px 16px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none}
-.app{background:#00d48a;color:#000}.news{background:#fff;color:#111;border:2px solid #111}#astuce{display:none;margin:4px 0 18px;padding:16px;border-radius:14px;background:#fff3c4;color:#222;font-size:16px;line-height:1.5;text-align:left}
-</style></head><body><main>
+      // La page EST l'accueil du site (comme TikTok UGC : aucune navigation, donc rien à bloquer pour TikTok),
+      // recouverte d'un écran à 2 boutons. « Télécharger l'app » enlève cet écran et laisse voir le site.
+      const ecran = `<style>
+#nsbio{position:fixed;inset:0;z-index:2147483000;overflow:auto;background:#f6f7f6;color:#111;text-align:center;font-family:system-ui,-apple-system,sans-serif}
+#nsbio .nsbio-c{max-width:380px;margin:0 auto;padding:12vh 22px 40px}
+#nsbio img{width:76px;height:76px;border-radius:20px;box-shadow:0 4px 14px rgba(0,0,0,.12);display:inline-block}
+#nsbio h1{font-size:24px;font-weight:700;margin:16px 0 4px}#nsbio p{margin:0 0 28px;color:#555}
+#nsbio a{display:block;margin:0 0 14px;padding:17px 16px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none}
+#nsbio .nsbio-app{background:#00d48a;color:#000}#nsbio .nsbio-news{background:#fff;color:#111;border:2px solid #111}
+#nsbio iframe{display:none;width:100%;height:640px;border:0;border-radius:14px;background:#fff}
+</style>
+<div id="nsbio"><div class="nsbio-c">
 <img src="/noustep-favicon.png" alt="Noustep">
 <h1>Noustep</h1>
 <p>Le « Waze » de l'aéroport ✈️</p>
-<a class="app" id="app" href="https://noustep.com/">📲 Télécharger l'app Noustep</a>
-<div id="astuce">TikTok bloque l'ouverture des stores 😕<br>Pour télécharger l'app :<br>1. Touchez <b>⋯</b> en haut à droite<br>2. Choisissez <b>« Ouvrir dans le navigateur »</b><br>3. Touchez à nouveau <b>« Télécharger l'app »</b></div>
-<a class="news" id="news" href="${NEWSLETTER_URL}">💌 Astuces d'experts par newsletter</a>
-<iframe id="formulaire" title="Inscription à la newsletter Noustep" style="display:none;width:100%;height:640px;border:0;border-radius:14px;background:#fff" loading="lazy"></iframe>
-</main>
+<a class="nsbio-app" id="nsbio-app" href="https://noustep.com/">📲 Télécharger l'app Noustep</a>
+<a class="nsbio-news" id="nsbio-news" href="${NEWSLETTER_URL}">💌 Astuces d'experts par newsletter</a>
+<iframe id="nsbio-form" title="Inscription à la newsletter Noustep"></iframe>
+</div></div>
 <script>
 (function () {
   var ua = navigator.userAgent || "";
@@ -150,22 +148,32 @@ a{display:block;margin:0 0 14px;padding:17px 16px;border-radius:14px;font-weight
       langue: (navigator.language || "").slice(0, 20) || null,
       fuseau: (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || null; } catch (e) { return null; } })() };
   }
+  var ecran = document.getElementById("nsbio");
+  document.documentElement.style.overflow = "hidden";
   try { ${envoyer("null")} } catch (e) {}
-  // « Télécharger l'app » : lien simple vers noustep.com (adresse sans paramètres), partout.
-  document.getElementById("app").addEventListener("click", function () { try { ${envoyer('"app"')} } catch (e) {} });
-  // Newsletter : le formulaire Brevo s'affiche DANS la page (TikTok bloque les liens qui sortent de la page).
-  document.getElementById("news").addEventListener("click", function (ev) {
+  // « Télécharger l'app » : on enlève l'écran → le site noustep.com (déjà chargé dessous) apparaît.
+  document.getElementById("nsbio-app").addEventListener("click", function (ev) {
+    try { ${envoyer('"app"')} } catch (e) {}
+    ev.preventDefault();
+    ecran.style.display = "none";
+    document.documentElement.style.overflow = "";
+    window.scrollTo(0, 0);
+  });
+  // Newsletter : le formulaire Brevo s'affiche dans l'écran.
+  document.getElementById("nsbio-news").addEventListener("click", function (ev) {
     try { ${envoyer('"newsletter"')} } catch (e) {}
     ev.preventDefault();
-    var f = document.getElementById("formulaire");
+    var f = document.getElementById("nsbio-form");
     if (!f.src) f.src = ${JSON.stringify(NEWSLETTER_URL)};
     f.style.display = "block";
     this.style.display = "none";
     f.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 })();
-</script>
-</body></html>`;
+</script>`;
+      page = readFileSync("dist/index.html", "utf8")
+        .replace("<head>", `<head><meta name="robots" content="noindex, nofollow"><script>history.replaceState(null, "", "/");</script>`)
+        .replace(/<body([^>]*)>/, (m) => m + ecran);
     }
     mkdirSync(`dist/go/${compte}`, { recursive: true });
     writeFileSync(`dist/go/${compte}/index.html`, page);
