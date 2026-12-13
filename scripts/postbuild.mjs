@@ -133,6 +133,7 @@ a{display:block;margin:0 0 14px;padding:17px 16px;border-radius:14px;font-weight
 <a class="app" id="app" href="${site}">📲 Télécharger l'app Noustep</a>
 <div id="astuce">TikTok bloque l'ouverture des stores 😕<br>Pour télécharger l'app :<br>1. Touchez <b>⋯</b> en haut à droite<br>2. Choisissez <b>« Ouvrir dans le navigateur »</b><br>3. Touchez à nouveau <b>« Télécharger l'app »</b></div>
 <a class="news" id="news" href="${NEWSLETTER_URL}">💌 Astuces d'experts par newsletter</a>
+<iframe id="formulaire" title="Inscription à la newsletter Noustep" style="display:none;width:100%;height:640px;border:0;border-radius:14px;background:#fff" loading="lazy"></iframe>
 </main>
 <script>
 (function () {
@@ -159,7 +160,16 @@ a{display:block;margin:0 0 14px;padding:17px 16px;border-radius:14px;font-weight
     // Dans TikTok, les stores (et les pages qui y mènent) sont bloqués : on affiche l'astuce « ⋯ ».
     if (dansTikTok) { ev.preventDefault(); document.getElementById("astuce").style.display = "block"; }
   });
-  document.getElementById("news").addEventListener("click", function () { try { ${envoyer('"newsletter"')} } catch (e) {} });
+  // Newsletter : le formulaire Brevo s'affiche DANS la page (TikTok bloque les liens qui sortent de la page).
+  document.getElementById("news").addEventListener("click", function (ev) {
+    try { ${envoyer('"newsletter"')} } catch (e) {}
+    ev.preventDefault();
+    var f = document.getElementById("formulaire");
+    if (!f.src) f.src = ${JSON.stringify(NEWSLETTER_URL)};
+    f.style.display = "block";
+    this.style.display = "none";
+    f.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 })();
 </script>
 </body></html>`;
