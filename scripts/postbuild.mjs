@@ -22,7 +22,7 @@ console.log(`postbuild : ${routes.length} pages + 404 + redirection prêtes`);
 // Liens en bio (noustep.com/go/<compte>) : voir scripts/liens-bio.mjs
 {
   const { readFileSync } = await import("node:fs");
-  const { COMPTES, ADRESSES_COURTES, APPLE_APP_ID, APPLE_PROVIDER_TOKEN, ANDROID_PACKAGE } = await import("./liens-bio.mjs");
+  const { COMPTES, ADRESSES_COURTES, VERS_LE_SITE, APPLE_APP_ID, APPLE_PROVIDER_TOKEN, ANDROID_PACKAGE } = await import("./liens-bio.mjs");
   const client = readFileSync("src/integrations/supabase/client.ts", "utf8");
   const supabaseUrl = client.match(/SUPABASE_URL\s*=\s*"([^"]+)"/)[1];
   const supabaseKey = client.match(/SUPABASE_PUBLISHABLE_KEY\s*=\s*"([^"]+)"/)[1];
@@ -32,6 +32,8 @@ console.log(`postbuild : ${routes.length} pages + 404 + redirection prêtes`);
     const etiquette = compte.replace(/-/g, "_");
     const ios = `https://apps.apple.com/app/apple-store/id${APPLE_APP_ID}?pt=${APPLE_PROVIDER_TOKEN}&ct=${etiquette}&mt=8`;
     const android = `https://play.google.com/store/apps/details?id=${ANDROID_PACKAGE}&referrer=${encodeURIComponent(`utm_source=${etiquette}&utm_campaign=bio`)}`;
+    const versSite = VERS_LE_SITE.includes(compte);
+    const site = `https://noustep.com/?utm_source=${etiquette}&utm_medium=social&utm_campaign=bio`;
     const html = `<!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -56,7 +58,8 @@ console.log(`postbuild : ${routes.length} pages + 404 + redirection prêtes`);
   var ua = navigator.userAgent || "";
   var estIos = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var estAndroid = /Android/i.test(ua);
-  var store = estIos ? "ios" : estAndroid ? "android" : "autre";
+  var versSite = ${versSite};
+  var store = versSite ? "autre" : estIos ? "ios" : estAndroid ? "android" : "autre";
   var estTablette = /iPad/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) || (estAndroid && !/Mobile/i.test(ua));
   var appareil = estTablette ? "tablette" : (estIos || estAndroid) ? "téléphone" : "ordinateur";
   var systeme = estIos ? "iPhone/iPad" : estAndroid ? "Android" : /Windows/i.test(ua) ? "Windows" : /Macintosh|Mac OS X/i.test(ua) ? "Mac" : /Linux/i.test(ua) ? "Linux" : "Autre";
@@ -69,7 +72,7 @@ console.log(`postbuild : ${routes.length} pages + 404 + redirection prêtes`);
     : /Pinterest/i.test(ua) ? "Pinterest"
     : /Twitter/i.test(ua) ? "X"
     : "Navigateur";
-  var destination = estIos ? ${JSON.stringify(ios)} : estAndroid ? ${JSON.stringify(android)} : "https://noustep.com/";
+  var destination = versSite ? ${JSON.stringify(site)} : estIos ? ${JSON.stringify(ios)} : estAndroid ? ${JSON.stringify(android)} : "https://noustep.com/";
   var parti = false;
   function partir() { if (!parti) { parti = true; location.replace(destination); } }
   // Boutons de secours : seulement si le store ne s'est pas ouvert tout seul.
@@ -85,7 +88,7 @@ console.log(`postbuild : ${routes.length} pages + 404 + redirection prêtes`);
     }).catch(function () {});
   } catch (e) {}
   // TikTok bloque l'ouverture automatique des stores : on affiche une page avec un bouton et l'astuce « ⋯ ».
-  if (appSource === "TikTok" && (estIos || estAndroid)) {
+  if (!versSite && appSource === "TikTok" && (estIos || estAndroid)) {
     document.getElementById("ouverture").style.display = "none";
     document.getElementById("bouton").href = destination;
     document.getElementById("bloque").style.display = "block";

@@ -24,6 +24,10 @@ export const ADRESSES_COURTES = {
   tiktok: "tiktok-ugc",
 };
 
+// Comptes dont le lien envoie vers le site noustep.com au lieu du store
+// (ex. TikTok bloque les liens vers les stores pour les comptes non « Entreprise »).
+export const VERS_LE_SITE = ["tiktok-ugc"];
+
 // Identifiants des stores (ne pas modifier).
 export const APPLE_APP_ID = "6757780767";
 export const APPLE_PROVIDER_TOKEN = "128418474"; // « pt » d'App Store Connect (le même pour toutes les campagnes)
