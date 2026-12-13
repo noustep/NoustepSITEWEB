@@ -22,7 +22,7 @@ console.log(`postbuild : ${routes.length} pages + 404 + redirection prêtes`);
 // Liens en bio (noustep.com/go/<compte>) : voir scripts/liens-bio.mjs
 {
   const { readFileSync } = await import("node:fs");
-  const { COMPTES, APPLE_APP_ID, APPLE_PROVIDER_TOKEN, ANDROID_PACKAGE } = await import("./liens-bio.mjs");
+  const { COMPTES, ADRESSES_COURTES, APPLE_APP_ID, APPLE_PROVIDER_TOKEN, ANDROID_PACKAGE } = await import("./liens-bio.mjs");
   const client = readFileSync("src/integrations/supabase/client.ts", "utf8");
   const supabaseUrl = client.match(/SUPABASE_URL\s*=\s*"([^"]+)"/)[1];
   const supabaseKey = client.match(/SUPABASE_PUBLISHABLE_KEY\s*=\s*"([^"]+)"/)[1];
@@ -84,6 +84,15 @@ console.log(`postbuild : ${routes.length} pages + 404 + redirection prêtes`);
 </body></html>`;
     mkdirSync(`dist/go/${compte}`, { recursive: true });
     writeFileSync(`dist/go/${compte}/index.html`, html);
+    for (const [courte, cible] of Object.entries(ADRESSES_COURTES)) {
+      if (cible !== compte) continue;
+      if (!/^[a-z0-9-]{1,40}$/.test(courte)) throw new Error(`Adresse courte invalide : ${courte}`);
+      mkdirSync(`dist/${courte}`, { recursive: true });
+      writeFileSync(`dist/${courte}/index.html`, html);
+    }
+  }
+  for (const cible of Object.values(ADRESSES_COURTES)) {
+    if (!COMPTES.includes(cible)) throw new Error(`Adresse courte vers un compte inconnu : ${cible}`);
   }
   console.log(`postbuild : ${COMPTES.length} liens en bio (/go/...) prêts`);
 }
