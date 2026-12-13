@@ -125,12 +125,13 @@ main{max-width:380px;margin:0 auto;padding:12vh 22px 40px}
 img{width:76px;height:76px;border-radius:20px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
 h1{font-size:24px;margin:16px 0 4px}p{margin:0 0 28px;color:#555}
 a{display:block;margin:0 0 14px;padding:17px 16px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none}
-.app{background:#00d48a;color:#000}.news{background:#fff;color:#111;border:2px solid #111}
+.app{background:#00d48a;color:#000}.news{background:#fff;color:#111;border:2px solid #111}#astuce{display:none;margin:4px 0 18px;padding:16px;border-radius:14px;background:#fff3c4;color:#222;font-size:16px;line-height:1.5;text-align:left}
 </style></head><body><main>
 <img src="/noustep-favicon.png" alt="Noustep">
 <h1>Noustep</h1>
 <p>Le « Waze » de l'aéroport ✈️</p>
 <a class="app" id="app" href="${site}">📲 Télécharger l'app Noustep</a>
+<div id="astuce">TikTok bloque l'ouverture des stores 😕<br>Pour télécharger l'app :<br>1. Touchez <b>⋯</b> en haut à droite<br>2. Choisissez <b>« Ouvrir dans le navigateur »</b><br>3. Touchez à nouveau <b>« Télécharger l'app »</b></div>
 <a class="news" id="news" href="${NEWSLETTER_URL}">💌 Astuces d'experts par newsletter</a>
 </main>
 <script>
@@ -149,7 +150,15 @@ a{display:block;margin:0 0 14px;padding:17px 16px;border-radius:14px;font-weight
       fuseau: (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || null; } catch (e) { return null; } })() };
   }
   try { ${envoyer("null")} } catch (e) {}
-  document.getElementById("app").addEventListener("click", function () { try { ${envoyer('"app"')} } catch (e) {} });
+  var dansTikTok = /musical_ly|BytedanceWebview|TikTok/i.test(ua);
+  var bouton = document.getElementById("app");
+  // Hors TikTok : le bouton mène directement au bon store (avec l'étiquette du compte).
+  if (!dansTikTok && (estIos || estAndroid)) bouton.href = estIos ? ${JSON.stringify(ios)} : ${JSON.stringify(android)};
+  bouton.addEventListener("click", function (ev) {
+    try { ${envoyer('"app"')} } catch (e) {}
+    // Dans TikTok, les stores (et les pages qui y mènent) sont bloqués : on affiche l'astuce « ⋯ ».
+    if (dansTikTok) { ev.preventDefault(); document.getElementById("astuce").style.display = "block"; }
+  });
   document.getElementById("news").addEventListener("click", function () { try { ${envoyer('"newsletter"')} } catch (e) {} });
 })();
 </script>
