@@ -9,6 +9,7 @@ const routes = [
 for (const r of routes) {
   mkdirSync(`dist/${r}`, { recursive: true });
   copyFileSync("dist/index.html", `dist/${r}/index.html`);
+  copyFileSync("dist/index.html", `dist/${r}.html`); // /about servi sans redirection (voir prerender.mjs)
 }
 copyFileSync("dist/index.html", "dist/404.html");
 

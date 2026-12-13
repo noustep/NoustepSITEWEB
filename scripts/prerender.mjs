@@ -53,5 +53,8 @@ for (const { route, html, words } of results) {
   const dir = join(DIST, route);
   await mkdir(dir, { recursive: true });
   await writeFile(join(dir, "index.html"), html);
+  // [SEO] GitHub Pages redirige /about vers /about/ quand seul le dossier existe : Google signale alors
+  // « Page avec redirection ». Un fichier about.html est servi directement à /about (règle prioritaire).
+  if (route !== "/") await writeFile(join(DIST, `${route.slice(1)}.html`), html);
   console.log(`prerender : ${route.padEnd(18)} ${words} mots`);
 }
