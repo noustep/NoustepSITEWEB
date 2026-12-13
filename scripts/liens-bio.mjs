@@ -11,6 +11,7 @@ export const COMPTES = [
   "tiktok-noustep",
   "tiktok-ugc",
   "linkedin",
+  "linkedin-linelle", // page personnelle LinkedIn de Linelle Tropnas
   "youtube",
   "facebook",
 ];
