@@ -51,6 +51,18 @@ console.log(`postbuild : ${routes.length} pages + 404 + redirection prêtes`);
   var estIos = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var estAndroid = /Android/i.test(ua);
   var store = estIos ? "ios" : estAndroid ? "android" : "autre";
+  var estTablette = /iPad/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) || (estAndroid && !/Mobile/i.test(ua));
+  var appareil = estTablette ? "tablette" : (estIos || estAndroid) ? "téléphone" : "ordinateur";
+  var systeme = estIos ? "iPhone/iPad" : estAndroid ? "Android" : /Windows/i.test(ua) ? "Windows" : /Macintosh|Mac OS X/i.test(ua) ? "Mac" : /Linux/i.test(ua) ? "Linux" : "Autre";
+  // App dans laquelle le lien a été ouvert (son navigateur intégré ajoute son nom à l'« identité » du navigateur).
+  var appSource = /Instagram/i.test(ua) ? "Instagram"
+    : /FBAN|FBAV|FB_IAB|FBIOS/i.test(ua) ? "Facebook"
+    : /musical_ly|BytedanceWebview|TikTok/i.test(ua) ? "TikTok"
+    : /LinkedInApp/i.test(ua) ? "LinkedIn"
+    : /Snapchat/i.test(ua) ? "Snapchat"
+    : /Pinterest/i.test(ua) ? "Pinterest"
+    : /Twitter/i.test(ua) ? "X"
+    : "Navigateur";
   var destination = estIos ? ${JSON.stringify(ios)} : estAndroid ? ${JSON.stringify(android)} : "https://noustep.com/";
   var parti = false;
   function partir() { if (!parti) { parti = true; location.replace(destination); } }
@@ -61,7 +73,7 @@ console.log(`postbuild : ${routes.length} pages + 404 + redirection prêtes`);
       method: "POST", keepalive: true,
       headers: { apikey: ${JSON.stringify(supabaseKey)}, Authorization: "Bearer " + ${JSON.stringify(supabaseKey)},
                  "Content-Type": "application/json", Prefer: "return=minimal" },
-      body: JSON.stringify({ compte: ${JSON.stringify(compte)}, store: store,
+      body: JSON.stringify({ compte: ${JSON.stringify(compte)}, store: store, appareil: appareil, systeme: systeme, app_source: appSource,
         langue: (navigator.language || "").slice(0, 20) || null,
         fuseau: (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || null; } catch (e) { return null; } })() })
     }).catch(function () {});
