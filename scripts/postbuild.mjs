@@ -61,7 +61,9 @@ console.log(`postbuild : ${routes.length} pages + 404 + redirection prêtes`);
       method: "POST", keepalive: true,
       headers: { apikey: ${JSON.stringify(supabaseKey)}, Authorization: "Bearer " + ${JSON.stringify(supabaseKey)},
                  "Content-Type": "application/json", Prefer: "return=minimal" },
-      body: JSON.stringify({ compte: ${JSON.stringify(compte)}, store: store })
+      body: JSON.stringify({ compte: ${JSON.stringify(compte)}, store: store,
+        langue: (navigator.language || "").slice(0, 20) || null,
+        fuseau: (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || null; } catch (e) { return null; } })() })
     }).catch(function () {});
   } catch (e) {}
   partir(); // on part tout de suite : « keepalive » finit d'envoyer le clic en arrière-plan
