@@ -45,11 +45,15 @@ const PublicHead = () => {
   );
 };
 
-// [Navigation] Replace le scroll en haut de page à chaque changement de route.
+// [Navigation] Replace le scroll en haut de page à chaque changement de route,
+// sauf entre deux volets de la page Partenaires (la page gère alors elle-même le défilement).
 const ScrollToTop = () => {
   const { pathname } = useLocation();
+  const previous = React.useRef(pathname);
   React.useEffect(() => {
-    window.scrollTo(0, 0);
+    const betweenPartnerTabs = previous.current.startsWith("/partners") && pathname.startsWith("/partners");
+    previous.current = pathname;
+    if (!betweenPartnerTabs) window.scrollTo(0, 0);
   }, [pathname]);
   return null;
 };
@@ -64,7 +68,10 @@ const App = () => {
         <AppContent />
         <Routes>
           <Route path="/" element={<Index />} />
-          <Route path="/partners" element={<PartnersPage />} />
+          <Route path="/partners" element={<PartnersPage volet="marques" />} />
+          <Route path="/partners/marques" element={<PartnersPage volet="marques" />} />
+          <Route path="/partners/entreprises" element={<PartnersPage volet="entreprises" />} />
+          <Route path="/partners/service-client" element={<PartnersPage volet="service-client" />} />
           <Route path="/terms-of-service" element={<TermsOfService />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/cookie-policy" element={<CookiePolicy />} />

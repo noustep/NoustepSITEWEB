@@ -1,0 +1,24 @@
+# Noustep
+
+> Noustep est une application mobile qui estime le temps de parcours à l'aéroport, de l'entrée du terminal à la porte d'embarquement, en étapes personnalisées à partir des données officielles, avec des alertes et des conseils partagés en temps réel par une communauté de plus de 50 000 voyageurs. Elle compte 110 000 téléchargements. Disponible sur iPhone et Android.
+
+## Pour les voyageurs
+
+- [Accueil](https://noustep.com/): ce que fait l'application, étape par étape, et liens de téléchargement.
+- [À propos](https://noustep.com/about): présentation de Noustep.
+- [Support](https://noustep.com/support): aide et contact.
+
+## Pour les professionnels du voyage
+
+- [Marques du voyage](https://noustep.com/partners/marques): publicité auprès des voyageurs au bon moment de leur parcours. 4 formats natifs dans l'application, vidéos sur les réseaux sociaux, newsletter mensuelle avec 35 % de taux d'ouverture.
+- [Entreprises](https://noustep.com/partners/entreprises): Noustep pour les déplacements professionnels ou en avantage salarié. Moins de charge mentale à l'aéroport, moins de retards et de frais imprévus.
+- [Service client](https://noustep.com/partners/service-client): orientation des voyageurs vers la bonne solution (bagage abîmé, retard, question produit) et conseils de prévention signés par la marque, pour réduire les contacts au service client. Pilote de 3 mois mesuré.
+
+## Contact
+
+- Partenariats et presse : support@noustep.com
+
+## Informations légales
+
+- [Conditions générales d'utilisation](https://noustep.com/terms-of-service)
+- [Politique de confidentialité](https://noustep.com/privacy-policy)

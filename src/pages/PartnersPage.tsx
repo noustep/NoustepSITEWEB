@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { ArrowLeft } from "lucide-react";
+import { partnersContent, PARTNERS_UPDATED, VOLET_KEYS, type VoletKey } from "@/pages/partners";
 import { useLanguage } from "@/contexts/LanguageContext";
 import noustepLogo from "@/assets/noustep-logo.svg";
 import partnersAppFormatsVideo from "@/assets/partners-app-formats-v2.mp4.asset.json";
@@ -214,74 +215,16 @@ const partnersCopy = {
 
 type PartnersLang = keyof typeof partnersCopy;
 
-// [Page /partners] 3 blocs : 2 témoignages clients anonymisés (pas de logo) + 1 cas d'usage,
-// présenté comme un exemple (étiquette, sans guillemets) et non comme un témoignage. Textes localisés.
-const brandTints = ["bg-landing-blush", "bg-landing-butter", "bg-landing-mint-soft", "bg-landing-sky-soft", "bg-landing-lilac"];
-const brandTestimonials = {
-  fr: {
-    title: "Ils ont embarqué avec nous",
-    caseTag: "Cas d'usage",
-    items: [
-      ["Marque d'accessoire de voyage", "Une équipe réactive et des formats qui s'intègrent naturellement à l'expérience des voyageurs."],
-      ["Entreprise — Direction des ressources humaines", "Proposer Noustep à nos équipes, pour leurs déplacements professionnels comme pour leurs voyages personnels, réduit leur charge mentale à l'aéroport. Pour nous, c'est aussi moins de retards et de frais imprévus."],
-      ["Service client d'une marque du voyage", "Bagage abîmé, retard, question sur un produit : Noustep oriente le voyageur vers la bonne solution au bon moment, avec des conseils de prévention signés par la marque avant le départ. Résultat attendu : moins de contacts au service client et un lien durable entre deux achats.", "case"],
-    ],
-  },
-  en: {
-    title: "They came on board with us",
-    caseTag: "Use case",
-    items: [
-      ["Travel accessories brand", "A responsive team and formats that fit naturally into the traveller experience."],
-      ["Company — Human resources", "Offering Noustep to our teams, for business trips as well as personal travel, eases their mental load at the airport. For us, it also means fewer delays and unexpected costs."],
-      ["Customer service of a travel brand", "Damaged bag, delay, product question: Noustep guides travellers to the right solution at the right moment, with prevention tips signed by the brand before departure. Expected result: fewer customer service contacts and a lasting relationship between purchases.", "case"],
-    ],
-  },
-  es: {
-    title: "Embarcaron con nosotros",
-    caseTag: "Caso de uso",
-    items: [
-      ["Marca de accesorios de viaje", "Un equipo ágil y formatos que se integran de forma natural en la experiencia del viajero."],
-      ["Empresa — Recursos humanos", "Ofrecer Noustep a nuestros equipos, tanto para sus viajes de trabajo como personales, reduce su carga mental en el aeropuerto. Para nosotros, también supone menos retrasos y gastos imprevistos."],
-      ["Atención al cliente de una marca de viajes", "Equipaje dañado, retraso, duda sobre un producto: Noustep orienta al viajero hacia la solución adecuada en el momento oportuno, con consejos de prevención firmados por la marca antes de la salida. Resultado esperado: menos contactos con atención al cliente y una relación duradera entre compras.", "case"],
-    ],
-  },
-  pt: {
-    title: "Embarcaram connosco",
-    caseTag: "Caso de uso",
-    items: [
-      ["Marca de acessórios de viagem", "Uma equipa reativa e formatos que se integram naturalmente na experiência dos viajantes."],
-      ["Empresa — Recursos humanos", "Oferecer a Noustep às nossas equipas, tanto nas viagens de trabalho como nas pessoais, reduz a sua carga mental no aeroporto. Para nós, significa também menos atrasos e despesas imprevistas."],
-      ["Apoio ao cliente de uma marca de viagens", "Bagagem danificada, atraso, dúvida sobre um produto: a Noustep orienta o viajante para a solução certa no momento certo, com conselhos de prevenção assinados pela marca antes da partida. Resultado esperado: menos contactos com o apoio ao cliente e uma relação duradoura entre compras.", "case"],
-    ],
-  },
-  de: {
-    title: "Sie sind mit uns an Bord gegangen",
-    caseTag: "Anwendungsfall",
-    items: [
-      ["Marke für Reisezubehör", "Ein reaktionsschnelles Team und Formate, die sich natürlich ins Reiseerlebnis einfügen."],
-      ["Unternehmen — Personalabteilung", "Wenn wir Noustep unseren Teams für Dienstreisen und private Reisen anbieten, sinkt ihre mentale Belastung am Flughafen. Für uns bedeutet das auch weniger Verspätungen und unvorhergesehene Kosten."],
-      ["Kundenservice einer Reisemarke", "Beschädigtes Gepäck, Verspätung, Produktfrage: Noustep führt Reisende im richtigen Moment zur passenden Lösung, mit Präventionstipps der Marke schon vor dem Abflug. Erwartetes Ergebnis: weniger Kundenservice-Anfragen und eine dauerhafte Bindung zwischen zwei Käufen.", "case"],
-    ],
-  },
-  it: {
-    title: "Sono saliti a bordo con noi",
-    caseTag: "Caso d'uso",
-    items: [
-      ["Marchio di accessori da viaggio", "Un team reattivo e formati che si integrano in modo naturale nell'esperienza dei viaggiatori."],
-      ["Azienda — Risorse umane", "Offrire Noustep ai nostri team, sia per le trasferte di lavoro sia per i viaggi personali, riduce il loro carico mentale in aeroporto. Per noi significa anche meno ritardi e spese impreviste."],
-      ["Servizio clienti di un marchio di viaggi", "Bagaglio danneggiato, ritardo, domanda su un prodotto: Noustep indirizza il viaggiatore verso la soluzione giusta al momento giusto, con consigli di prevenzione firmati dal marchio prima della partenza. Risultato atteso: meno contatti con il servizio clienti e un legame duraturo tra un acquisto e l'altro.", "case"],
-    ],
-  },
-} as const;
-
 // [Page /partners] Ordre demandé : 1) formats pubs dans l'app, 2) vidéos Instagram, 3) Newsletter
 const partnerVideos = [partnersAppFormatsVideo.url, partnersInstagramVideo.url, partnersNewsletterVideo.url];
 
 // [Page /partners] Mêmes caractéristiques que le BTN de la landing : mailto support@noustep.com,
 // objet « Contact partenaire », corps avec les 3 lignes à compléter
-const partnerMailto = `mailto:support@noustep.com?subject=${encodeURIComponent(
-  "Contact partenaire",
-)}&body=${encodeURIComponent("Nom de la marque :\nNuméro de téléphone :\nDisponibilités pour un 1er échange :")}`;
+// Objet propre à chaque volet, pour savoir quel volet amène les contacts.
+const partnerMailto = (subject: string) =>
+  `mailto:support@noustep.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+    "Nom de la structure :\nNuméro de téléphone :\nDisponibilités pour un 1er échange :",
+  )}`;
 
 // [Page /partners] Vidéo en lecture automatique quand elle devient visible au scroll
 // (muette, donc l'autoplay est autorisé) ; mise en pause quand elle sort de l'écran
@@ -311,27 +254,104 @@ const AutoPlayVideo = ({ src }: { src: string }) => {
   return <video ref={videoRef} src={src} className="h-full w-full" playsInline preload="auto" muted loop />;
 };
 
-const PartnersPage = () => {
+// [Page /partners] Couleurs des cartes (bénéfices, preuve)
+const tints = ["bg-landing-blush", "bg-landing-butter", "bg-landing-mint-soft", "bg-landing-sky-soft"];
+
+const SITE = "https://noustep.com";
+
+// Position de défilement à appliquer après un changement d'onglet (voir onTabClick).
+let pendingScrollTop: number | null = null;
+
+// [Page /partners] 3 volets, chacun à sa propre adresse : /partners/marques, /partners/entreprises,
+// /partners/service-client. /partners affiche le volet « Marques » (adresse canonique : /partners/marques).
+const PartnersPage = ({ volet = "marques" }: { volet?: VoletKey }) => {
   const { language } = useLanguage();
-  const copy = partnersCopy[(language as PartnersLang) in partnersCopy ? (language as PartnersLang) : "fr"];
-  const brands = brandTestimonials[(language as PartnersLang) in brandTestimonials ? (language as PartnersLang) : "fr"];
+  const lang = (language as PartnersLang) in partnersCopy ? (language as PartnersLang) : "fr";
+  const copy = partnersCopy[lang];
+  const content = partnersContent[lang] ?? partnersContent.fr;
+  const v = content.volets[volet];
+  const url = `${SITE}/partners/${volet}`;
+  const tabsRef = useRef<HTMLElement>(null);
+
+  // Changement d'onglet : si on avait défilé sous les onglets, le nouveau volet s'ouvre juste sous eux
+  // (pas de retour tout en haut de page, pas d'arrivée au milieu du nouveau texte).
+  useEffect(() => {
+    if (pendingScrollTop !== null) {
+      window.scrollTo({ top: pendingScrollTop, behavior: "instant" as ScrollBehavior });
+      pendingScrollTop = null;
+    }
+  }, [volet]);
+  // Mobile : la barre d'onglets défile horizontalement ; on y centre l'onglet actif pour qu'il soit lisible.
+  const tabsListRef = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    const list = tabsListRef.current;
+    const active = list?.querySelector<HTMLElement>('[aria-current="page"]')?.parentElement;
+    if (list && active && list.scrollWidth > list.clientWidth) {
+      list.scrollLeft = active.offsetLeft - (list.clientWidth - active.offsetWidth) / 2;
+    }
+  }, [volet]);
+  const onTabClick = () => {
+    // Position naturelle de la barre d'onglets = bas du hero (la barre collée en haut ne la donne plus).
+    const hero = tabsRef.current?.parentElement?.previousElementSibling as HTMLElement | null;
+    if (!hero) return;
+    const top = hero.offsetTop + hero.offsetHeight;
+    pendingScrollTop = window.scrollY > top ? top : null;
+  };
+
+  const updated = new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", year: "numeric" }).format(
+    new Date(`${PARTNERS_UPDATED}T12:00:00`),
+  );
+
+  // [SEO/GEO] Données structurées : l'organisation, le service de ce volet et ses questions fréquentes.
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE}/#organization`,
+        name: "Noustep",
+        url: `${SITE}/`,
+        logo: `${SITE}/noustep-favicon.png`,
+        description: content.definition,
+        email: "support@noustep.com",
+      },
+      {
+        "@type": "Service",
+        name: v.serviceName,
+        description: v.seoDescription,
+        url,
+        provider: { "@id": `${SITE}/#organization` },
+        audience: { "@type": "BusinessAudience", audienceType: v.audience },
+        areaServed: "Europe",
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: v.faq.map(([q, a]) => ({
+          "@type": "Question",
+          name: q,
+          acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+      },
+    ],
+  };
 
   return (
     <>
-      {/* [SEO /partners] Balises propres à cette page, localisées comme son contenu. */}
+      {/* [SEO /partners] Balises propres à chaque volet, localisées comme son contenu. */}
       <Helmet>
-        <title>{copy.seoTitle}</title>
-        <meta name="description" content={copy.seoDescription} />
-        <link rel="canonical" href="https://noustep.com/partners" />
+        <title>{v.seoTitle}</title>
+        <meta name="description" content={v.seoDescription} />
+        <link rel="canonical" href={url} />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Noustep" />
-        <meta property="og:title" content={copy.seoTitle} />
-        <meta property="og:description" content={copy.seoDescription} />
-        <meta property="og:url" content="https://noustep.com/partners" />
-        <meta name="twitter:title" content={copy.seoTitle} />
-        <meta name="twitter:description" content={copy.seoDescription} />
+        <meta property="og:title" content={v.seoTitle} />
+        <meta property="og:description" content={v.seoDescription} />
+        <meta property="og:url" content={url} />
+        <meta name="twitter:title" content={v.seoTitle} />
+        <meta name="twitter:description" content={v.seoDescription} />
+        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
-      <div className="min-h-svh bg-landing-paper text-landing-ink font-landing-body overflow-x-clip">
+      <div className="min-h-svh bg-landing-paper text-landing-ink font-landing-body">
       {/* [Page /partners] Hero avec image de fond : l'image se poursuit derrière la topbar (voile sombre pour la lisibilité) */}
       <section className="relative overflow-clip bg-landing-black text-white">
         <img
@@ -355,79 +375,188 @@ const PartnersPage = () => {
             </Link>
           </div>
         </header>
-        <div className="relative mx-auto max-w-4xl px-5 pb-16 pt-14 text-center md:px-10 md:pb-24 md:pt-20">
+        <div className="relative mx-auto max-w-4xl px-5 pb-14 pt-12 text-center md:px-10 md:pb-20 md:pt-16">
           <p className="font-landing text-sm uppercase tracking-[0.3em] text-white/60">{copy.heroKicker}</p>
-          {/* [Page /partners] Titre sur deux lignes : le \n de la copie est rendu via whitespace-pre-line */}
-          <h1 className="mt-4 whitespace-pre-line font-baloo-landing font-bold text-4xl leading-tight md:text-6xl">
-            {copy.heroTitle}
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-2xl font-bold leading-relaxed text-white md:text-3xl">
-            {copy.heroSubtitle}
+          <h1 className="mt-4 font-baloo-landing font-bold text-4xl leading-tight md:text-6xl">{content.heroTitle}</h1>
+          <p className="mx-auto mt-6 max-w-2xl text-lg font-semibold leading-relaxed text-white/90 md:text-2xl">
+            {content.heroSubtitle}
           </p>
         </div>
       </section>
 
-      {/* [Page /partners] 3 sections vidéo alternées (fond clair / blanc) */}
-      <main className="mx-auto max-w-6xl space-y-6 px-4 py-10 md:space-y-10 md:px-8 md:py-16">
-        {copy.sections.map((section, index) => (
-          <section
-            key={section.number}
-            className={`rounded-3xl md:rounded-[2.5rem] ${index % 2 === 0 ? "bg-landing-mist" : "bg-white"}`}
-          >
-            <div
-              className={`grid items-center gap-8 p-6 md:grid-cols-2 md:gap-12 md:p-12 ${
-                index % 2 === 1 ? "md:[&>*:first-child]:order-2" : ""
-              }`}
-            >
-              <div className={index % 2 === 1 ? "md:text-right" : ""}>
-                <p className="font-landing text-5xl font-extrabold leading-none text-landing-mint md:text-6xl">{section.number}</p>
-                <h2 className="mt-4 font-landing text-3xl uppercase leading-tight md:text-4xl">{section.title}</h2>
-                <p className="mt-2 text-lg font-semibold text-landing-ink/80 md:text-xl">{section.subtitle}</p>
-                <p className="mt-4 leading-relaxed text-landing-ink/70">{section.description}</p>
-              </div>
-              <div className="overflow-hidden rounded-2xl bg-landing-black shadow-[0_20px_50px_-20px_rgba(0,0,0,0.35)]">
-                <AutoPlayVideo src={partnerVideos[index]} />
-              </div>
-            </div>
-          </section>
-        ))}
+      {/* [Page /partners] Sélecteur de volets : toujours visible au défilement ; chaque onglet est un lien vers son adresse */}
+      <div className="sticky top-0 z-30 border-b border-landing-ink/10 bg-landing-paper/95 backdrop-blur">
+        <nav ref={tabsRef} aria-label={content.tabsLabel} className="mx-auto max-w-6xl px-3 py-3 md:px-8">
+          <ul ref={tabsListRef} className="flex gap-2 overflow-x-auto [scrollbar-width:none] md:grid md:grid-cols-3 md:gap-3">
+            {VOLET_KEYS.map((key) => {
+              const t = content.volets[key];
+              const active = key === volet;
+              return (
+                <li key={key} className="shrink-0 md:shrink">
+                  <NavLink
+                    to={`/partners/${key}`}
+                    aria-current={active ? "page" : undefined}
+                    onClick={onTabClick}
+                    className={`block rounded-2xl px-4 py-2.5 transition-colors md:px-5 md:py-3 ${
+                      active ? "bg-landing-black text-white" : "bg-white text-landing-ink hover:bg-landing-mist"
+                    }`}
+                  >
+                    <span className="block whitespace-nowrap font-landing text-sm font-bold uppercase tracking-wide md:text-base">
+                      {t.tab}
+                    </span>
+                    <span className={`hidden text-sm md:block ${active ? "text-white/75" : "text-landing-ink/60"}`}>
+                      {t.tagline}
+                    </span>
+                  </NavLink>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      </div>
 
-        {/* [Page /partners] Section témoignages BtoB — type de marque à la place du nom, sans logo */}
-        <section aria-labelledby="brand-testimonials-title" className="pt-6 md:pt-10">
-          <h2 id="brand-testimonials-title" className="mb-8 text-center font-landing text-3xl uppercase leading-tight md:mb-10 md:text-4xl">
-            {brands.title}
-          </h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 md:gap-6">
-            {brands.items.map(([brand, quote, kind], i) =>
-              kind === "case" ? (
-                <article key={brand} className={`flex flex-col rounded-2xl p-6 md:p-8 ${brandTints[i % brandTints.length]}`}>
-                  <span className="mb-3 self-start rounded-full bg-landing-black px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
-                    {brands.caseTag}
-                  </span>
-                  <p className="text-base leading-snug text-landing-black md:text-lg">{quote}</p>
-                  <p className="mt-auto pt-5 font-bold text-landing-black">{brand}</p>
-                </article>
-              ) : (
-                <figure key={brand} className={`flex flex-col rounded-2xl p-6 md:p-8 ${brandTints[i % brandTints.length]}`}>
-                  <blockquote className="text-base leading-snug text-landing-black md:text-lg">« {quote} »</blockquote>
-                  <figcaption className="mt-auto pt-5 font-bold text-landing-black">{brand}</figcaption>
-                </figure>
-              ),
-            )}
+      <main className="mx-auto max-w-6xl space-y-6 px-4 py-10 md:space-y-10 md:px-8 md:py-14">
+        {/* Titre du volet et introduction */}
+        <section className="mx-auto max-w-3xl text-center">
+          <h2 className="font-landing text-3xl uppercase leading-tight md:text-5xl">{v.title}</h2>
+          {v.intro.map((p) => (
+            <p key={p.slice(0, 24)} className="mt-5 text-left text-lg leading-relaxed text-landing-ink/80">
+              {p}
+            </p>
+          ))}
+        </section>
+
+        {/* Bénéfices */}
+        <section aria-labelledby="benefits-title">
+          <h3 id="benefits-title" className="mb-6 text-center font-landing text-2xl uppercase md:text-3xl">
+            {v.benefitsTitle}
+          </h3>
+          <div className={`grid gap-4 md:gap-6 ${v.benefits.length === 4 ? "sm:grid-cols-2" : "md:grid-cols-3"}`}>
+            {v.benefits.map(([title, text], i) => (
+              <div key={title} className={`rounded-2xl p-6 md:p-8 ${tints[i % tints.length]}`}>
+                <h4 className="font-landing text-xl font-bold text-landing-black">{title}</h4>
+                <p className="mt-2 leading-relaxed text-landing-black/80">{text}</p>
+              </div>
+            ))}
           </div>
+          {v.extra && (
+            <div className="mt-6 rounded-2xl bg-white p-6 md:p-8">
+              <h4 className="font-landing text-xl font-bold">{v.extra.title}</h4>
+              <p className="mt-2 leading-relaxed text-landing-ink/80">{v.extra.text}</p>
+            </div>
+          )}
+        </section>
+
+        {/* Volet Marques : les 3 canaux avec leurs vidéos (fond clair / blanc en alternance) */}
+        {v.channelsTitle && (
+          <section aria-labelledby="channels-title" className="space-y-6 md:space-y-10">
+            <h3 id="channels-title" className="pt-4 text-center font-landing text-2xl uppercase md:text-3xl">
+              {v.channelsTitle}
+            </h3>
+            {copy.sections.map((section, index) => (
+              <div
+                key={section.number}
+                className={`rounded-3xl md:rounded-[2.5rem] ${index % 2 === 0 ? "bg-landing-mist" : "bg-white"}`}
+              >
+                <div
+                  className={`grid items-center gap-8 p-6 md:grid-cols-2 md:gap-12 md:p-12 ${
+                    index % 2 === 1 ? "md:[&>*:first-child]:order-2" : ""
+                  }`}
+                >
+                  <div className={index % 2 === 1 ? "md:text-right" : ""}>
+                    <p className="font-landing text-5xl font-extrabold leading-none text-landing-mint md:text-6xl">{section.number}</p>
+                    <h4 className="mt-4 font-landing text-3xl uppercase leading-tight md:text-4xl">{section.title}</h4>
+                    <p className="mt-2 text-lg font-semibold text-landing-ink/80 md:text-xl">{section.subtitle}</p>
+                    <p className="mt-4 leading-relaxed text-landing-ink/70">{section.description}</p>
+                  </div>
+                  <div className="overflow-hidden rounded-2xl bg-landing-black shadow-[0_20px_50px_-20px_rgba(0,0,0,0.35)]">
+                    <AutoPlayVideo src={partnerVideos[index]} />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </section>
+        )}
+
+        {/* Comment ça marche : 3 étapes */}
+        <section aria-labelledby="steps-title" className="rounded-3xl bg-white p-6 md:rounded-[2.5rem] md:p-12">
+          <h3 id="steps-title" className="mb-6 font-landing text-2xl uppercase md:mb-8 md:text-3xl">{v.stepsTitle}</h3>
+          <ol className="grid gap-6 md:grid-cols-3 md:gap-8">
+            {v.steps.map(([title, text], i) => (
+              <li key={title}>
+                <span className="font-landing text-4xl font-extrabold text-landing-mint">{i + 1}</span>
+                <h4 className="mt-2 font-landing text-lg font-bold">{title}</h4>
+                <p className="mt-1 leading-relaxed text-landing-ink/75">{text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* Preuve : témoignage client (guillemets) ou cas d'usage (étiquette, sans guillemets) */}
+        <section aria-labelledby="proof-title" className="mx-auto max-w-3xl">
+          <h3 id="proof-title" className="mb-5 text-center font-landing text-2xl uppercase md:text-3xl">
+            {v.proof.kind === "case" ? content.proofCaseTitle : content.proofQuoteTitle}
+          </h3>
+          {v.proof.kind === "case" ? (
+            <article className="rounded-2xl bg-landing-sky-soft p-6 md:p-10">
+              <span className="mb-3 inline-block rounded-full bg-landing-black px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
+                {content.caseTag}
+              </span>
+              <p className="text-lg leading-snug text-landing-black md:text-xl">{v.proof.text}</p>
+              <p className="mt-5 font-bold text-landing-black">{v.proof.author}</p>
+            </article>
+          ) : (
+            <figure className="rounded-2xl bg-landing-butter p-6 md:p-10">
+              <blockquote className="text-lg leading-snug text-landing-black md:text-xl">« {v.proof.text} »</blockquote>
+              <figcaption className="mt-5 font-bold text-landing-black">{v.proof.author}</figcaption>
+            </figure>
+          )}
+        </section>
+
+        {/* Questions fréquentes : questions formulées comme on les pose à Google ou à une IA */}
+        <section aria-labelledby="faq-title" className="mx-auto max-w-3xl">
+          <h3 id="faq-title" className="mb-5 font-landing text-2xl uppercase md:text-3xl">{content.faqTitle}</h3>
+          <div className="divide-y divide-landing-ink/10 rounded-2xl bg-white">
+            {v.faq.map(([q, a]) => (
+              <div key={q} className="p-5 md:p-6">
+                <h4 className="font-landing text-lg font-bold">{q}</h4>
+                <p className="mt-2 leading-relaxed text-landing-ink/75">{a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* [GEO] Définition de Noustep, liens vers les autres volets et date de mise à jour */}
+        <section aria-labelledby="about-title" className="mx-auto max-w-3xl text-sm text-landing-ink/70">
+          <h3 id="about-title" className="font-landing text-base font-bold uppercase text-landing-ink">{content.aboutTitle}</h3>
+          <p className="mt-2 leading-relaxed">{content.definition}</p>
+          <p className="mt-4">
+            {content.seeAlso} :{" "}
+            {VOLET_KEYS.filter((k) => k !== volet).map((k, i) => (
+              <span key={k}>
+                {i > 0 && " · "}
+                <Link to={`/partners/${k}`} className="font-semibold text-landing-ink underline underline-offset-2">
+                  {content.volets[k].tab}
+                </Link>
+              </span>
+            ))}
+          </p>
+          <p className="mt-2">
+            {content.updated} <time dateTime={PARTNERS_UPDATED}>{updated}</time>
+          </p>
         </section>
       </main>
 
-      {/* [Page /partners] CTA final : pas de formulaire, uniquement le BTN mailto — même fond que la homepage, bords hauts arrondis */}
+      {/* [Page /partners] CTA final : bouton mailto, objet propre au volet */}
       <section className="rounded-t-3xl bg-landing-mist text-landing-ink md:rounded-t-[2.5rem]">
         <div className="mx-auto max-w-3xl px-5 py-16 text-center md:px-10 md:py-24">
-          <h2 className="font-landing text-3xl uppercase leading-tight md:text-4xl">{copy.ctaTitle}</h2>
-          <p className="mx-auto mt-4 max-w-xl text-landing-ink/70 md:text-lg">{copy.ctaSubtitle}</p>
+          <h2 className="font-landing text-3xl uppercase leading-tight md:text-4xl">{v.ctaTitle}</h2>
+          <p className="mx-auto mt-4 max-w-xl text-landing-ink/70 md:text-lg">{v.ctaText}</p>
           <a
-            href={partnerMailto}
-            className="mt-8 inline-flex min-w-64 max-w-full items-center justify-center gap-2.5 rounded-2xl bg-landing-black/85 px-12 py-4 text-left text-white shadow-[0_4px_0_rgba(0,0,0,0.35)] transition-colors hover:bg-landing-black/70 border border-white/20"
+            href={partnerMailto(v.mailSubject)}
+            className="mt-8 inline-flex min-w-64 max-w-full items-center justify-center gap-2.5 rounded-2xl bg-landing-black/85 px-12 py-4 text-white shadow-[0_4px_0_rgba(0,0,0,0.35)] transition-colors hover:bg-landing-black/70"
           >
-            <span className="text-base font-semibold">{copy.ctaButton}</span>
+            <span className="text-base font-semibold">{v.ctaButton}</span>
           </a>
         </div>
       </section>

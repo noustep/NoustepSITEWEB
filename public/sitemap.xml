@@ -6,7 +6,20 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://noustep.com/partners</loc>
+    <loc>https://noustep.com/partners/marques</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noustep.com/partners/entreprises</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://noustep.com/partners/service-client</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

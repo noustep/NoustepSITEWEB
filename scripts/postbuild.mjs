@@ -3,7 +3,7 @@
 import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
 
 const routes = [
-  "partners", "about", "support", "delete-account",
+  "partners", "partners/marques", "partners/entreprises", "partners/service-client", "about", "support", "delete-account",
   "terms-of-service", "privacy-policy", "cookie-policy", "sales-terms",
 ];
 for (const r of routes) {

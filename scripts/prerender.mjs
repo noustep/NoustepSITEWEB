@@ -8,7 +8,7 @@ import { extname, join } from "node:path";
 import { chromium } from "playwright";
 
 const DIST = "dist";
-const ROUTES = ["/", "/partners", "/about", "/support", "/delete-account",
+const ROUTES = ["/", "/partners", "/partners/marques", "/partners/entreprises", "/partners/service-client", "/about", "/support", "/delete-account",
   "/terms-of-service", "/privacy-policy", "/cookie-policy", "/sales-terms"];
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml",
   ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".json": "application/json",
