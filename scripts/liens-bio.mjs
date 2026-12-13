@@ -28,6 +28,10 @@ export const ADRESSES_COURTES = {
 // (ex. TikTok bloque les liens vers les stores pour les comptes non « Entreprise »).
 export const VERS_LE_SITE = ["tiktok-ugc"];
 
+// Comptes dont le lien affiche une petite page à 2 boutons (app + newsletter), sans redirection.
+export const PAGE_BOUTONS = ["tiktok-noustep"];
+export const NEWSLETTER_URL = "https://09c2728a.sibforms.com/serve/MUIFAHfAJb2KmfOz7qR4FhbgnwnS-D0eA7CN2h0d_iWyzrMoCJecyiswxwWstfYAQRQoRB3ZvlbzR_kls5Qv1N1VhhoYk7Q423jQpjVOKuSQDl1EmNlolMaiN8iZXpIUXaj-m3f3CRQz2ga3XXs83PJVwz2NQRkQG0DxPfFZN73WFJcwoZcw0bMvef53or3PSsgmE2AZh_4MQ57beA==";
+
 // Identifiants des stores (ne pas modifier).
 export const APPLE_APP_ID = "6757780767";
 export const APPLE_PROVIDER_TOKEN = "128418474"; // « pt » d'App Store Connect (le même pour toutes les campagnes)

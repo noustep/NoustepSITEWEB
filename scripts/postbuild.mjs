@@ -22,7 +22,7 @@ console.log(`postbuild : ${routes.length} pages + 404 + redirection prêtes`);
 // Liens en bio (noustep.com/go/<compte>) : voir scripts/liens-bio.mjs
 {
   const { readFileSync } = await import("node:fs");
-  const { COMPTES, ADRESSES_COURTES, VERS_LE_SITE, APPLE_APP_ID, APPLE_PROVIDER_TOKEN, ANDROID_PACKAGE } = await import("./liens-bio.mjs");
+  const { COMPTES, ADRESSES_COURTES, VERS_LE_SITE, PAGE_BOUTONS, NEWSLETTER_URL, APPLE_APP_ID, APPLE_PROVIDER_TOKEN, ANDROID_PACKAGE } = await import("./liens-bio.mjs");
   const client = readFileSync("src/integrations/supabase/client.ts", "utf8");
   const supabaseUrl = client.match(/SUPABASE_URL\s*=\s*"([^"]+)"/)[1];
   const supabaseKey = client.match(/SUPABASE_PUBLISHABLE_KEY\s*=\s*"([^"]+)"/)[1];
@@ -108,6 +108,52 @@ console.log(`postbuild : ${routes.length} pages + 404 + redirection prêtes`);
         .replace(/setTimeout\(function \(\) \{ document\.getElementById\("secours"\)[^\n]*\n/, "");
       page = readFileSync("dist/index.html", "utf8").replace("<head>",
         `<head><meta name="robots" content="noindex, nofollow"><script>${enregistrement}</script>`);
+    }
+    // Comptes « page à boutons » (ex. TikTok Noustep) : mini page avec « Télécharger l'app » et « Newsletter ».
+    if (PAGE_BOUTONS.includes(compte)) {
+      const envoyer = (bouton) => `fetch(${JSON.stringify(supabaseUrl + "/rest/v1/link_clicks")}, { method: "POST", keepalive: true,
+      headers: { apikey: ${JSON.stringify(supabaseKey)}, Authorization: "Bearer " + ${JSON.stringify(supabaseKey)}, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify(Object.assign({ compte: ${JSON.stringify(compte)}, bouton: ${bouton} }, infos())) }).catch(function () {});`;
+      page = `<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Noustep — le Waze de l'aéroport</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#f6f7f6;color:#111;text-align:center}
+main{max-width:380px;margin:0 auto;padding:12vh 22px 40px}
+img{width:76px;height:76px;border-radius:20px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+h1{font-size:24px;margin:16px 0 4px}p{margin:0 0 28px;color:#555}
+a{display:block;margin:0 0 14px;padding:17px 16px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none}
+.app{background:#00d48a;color:#000}.news{background:#fff;color:#111;border:2px solid #111}
+</style></head><body><main>
+<img src="/noustep-favicon.png" alt="Noustep">
+<h1>Noustep</h1>
+<p>Le « Waze » de l'aéroport ✈️</p>
+<a class="app" id="app" href="${site}">📲 Télécharger l'app Noustep</a>
+<a class="news" id="news" href="${NEWSLETTER_URL}">💌 Astuces d'experts par newsletter</a>
+</main>
+<script>
+(function () {
+  var ua = navigator.userAgent || "";
+  var estIos = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var estAndroid = /Android/i.test(ua);
+  var estTablette = /iPad/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) || (estAndroid && !/Mobile/i.test(ua));
+  function infos() {
+    return { store: "autre",
+      appareil: estTablette ? "tablette" : (estIos || estAndroid) ? "téléphone" : "ordinateur",
+      systeme: estIos ? "iPhone/iPad" : estAndroid ? "Android" : /Windows/i.test(ua) ? "Windows" : /Macintosh|Mac OS X/i.test(ua) ? "Mac" : /Linux/i.test(ua) ? "Linux" : "Autre",
+      app_source: /Instagram/i.test(ua) ? "Instagram" : /FBAN|FBAV|FB_IAB|FBIOS/i.test(ua) ? "Facebook" : /musical_ly|BytedanceWebview|TikTok/i.test(ua) ? "TikTok"
+        : /LinkedInApp/i.test(ua) ? "LinkedIn" : /Snapchat/i.test(ua) ? "Snapchat" : /Pinterest/i.test(ua) ? "Pinterest" : /Twitter/i.test(ua) ? "X" : "Navigateur",
+      langue: (navigator.language || "").slice(0, 20) || null,
+      fuseau: (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || null; } catch (e) { return null; } })() };
+  }
+  try { ${envoyer("null")} } catch (e) {}
+  document.getElementById("app").addEventListener("click", function () { try { ${envoyer('"app"')} } catch (e) {} });
+  document.getElementById("news").addEventListener("click", function () { try { ${envoyer('"newsletter"')} } catch (e) {} });
+})();
+</script>
+</body></html>`;
     }
     mkdirSync(`dist/go/${compte}`, { recursive: true });
     writeFileSync(`dist/go/${compte}/index.html`, page);
