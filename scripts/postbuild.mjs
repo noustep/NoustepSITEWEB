@@ -130,10 +130,9 @@ a{display:block;margin:0 0 14px;padding:17px 16px;border-radius:14px;font-weight
 <img src="/noustep-favicon.png" alt="Noustep">
 <h1>Noustep</h1>
 <p>Le « Waze » de l'aéroport ✈️</p>
-<a class="app" id="app" href="${site}">📲 Télécharger l'app Noustep</a>
+<a class="app" id="app" href="https://noustep.com/">📲 Télécharger l'app Noustep</a>
 <div id="astuce">TikTok bloque l'ouverture des stores 😕<br>Pour télécharger l'app :<br>1. Touchez <b>⋯</b> en haut à droite<br>2. Choisissez <b>« Ouvrir dans le navigateur »</b><br>3. Touchez à nouveau <b>« Télécharger l'app »</b></div>
 <a class="news" id="news" href="${NEWSLETTER_URL}">💌 Astuces d'experts par newsletter</a>
-<iframe id="site" title="Noustep" style="display:none;position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff;z-index:10"></iframe>
 <iframe id="formulaire" title="Inscription à la newsletter Noustep" style="display:none;width:100%;height:640px;border:0;border-radius:14px;background:#fff" loading="lazy"></iframe>
 </main>
 <script>
@@ -152,20 +151,8 @@ a{display:block;margin:0 0 14px;padding:17px 16px;border-radius:14px;font-weight
       fuseau: (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || null; } catch (e) { return null; } })() };
   }
   try { ${envoyer("null")} } catch (e) {}
-  var dansTikTok = /musical_ly|BytedanceWebview|TikTok/i.test(ua);
-  var bouton = document.getElementById("app");
-  // Hors TikTok : le bouton mène directement au bon store (avec l'étiquette du compte).
-  if (!dansTikTok && (estIos || estAndroid)) bouton.href = estIos ? ${JSON.stringify(ios)} : ${JSON.stringify(android)};
-  bouton.addEventListener("click", function (ev) {
-    try { ${envoyer('"app"')} } catch (e) {}
-    // Dans TikTok, tout lien qui sort de la page est bloqué : on affiche le site noustep.com DANS la page (comme TikTok UGC).
-    if (dansTikTok) {
-      ev.preventDefault();
-      var f = document.getElementById("site");
-      if (!f.src) f.src = ${JSON.stringify(site)};
-      f.style.display = "block";
-    }
-  });
+  // « Télécharger l'app » : lien simple vers noustep.com (adresse sans paramètres), partout.
+  document.getElementById("app").addEventListener("click", function () { try { ${envoyer('"app"')} } catch (e) {} });
   // Newsletter : le formulaire Brevo s'affiche DANS la page (TikTok bloque les liens qui sortent de la page).
   document.getElementById("news").addEventListener("click", function (ev) {
     try { ${envoyer('"newsletter"')} } catch (e) {}
