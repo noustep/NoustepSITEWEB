@@ -4,10 +4,40 @@ import { useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import linelleFounderIllustration from "@/assets/linelle-founder-illustration.png";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { Helmet } from "react-helmet-async";
+
+// [SEO /about] Titre et description propres à la page, dans les 6 langues (sinon : ceux de l'accueil).
+const aboutSeo: Record<string, { title: string; description: string }> = {
+  fr: {
+    title: "À propos : l'histoire, la mission et l'équipe de Noustep",
+    description: "Fondée en 2025 par Linelle Tropnas, docteure en expérience utilisateur, Noustep transforme le stress des voyageurs à l'aéroport en entraide : infos en direct, conseils et communauté.",
+  },
+  en: {
+    title: "About: Noustep's story, mission and team",
+    description: "Founded in 2025 by Linelle Tropnas, PhD in user experience, Noustep turns travellers' airport stress into mutual help: live updates, tips and a community.",
+  },
+  es: {
+    title: "Sobre Noustep: la historia, la misión y el equipo",
+    description: "Fundada en 2025 por Linelle Tropnas, doctora en experiencia de usuario, Noustep convierte el estrés de los viajeros en el aeropuerto en ayuda mutua: información en directo, consejos y comunidad.",
+  },
+  pt: {
+    title: "Sobre a Noustep: a história, a missão e a equipa",
+    description: "Fundada em 2025 por Linelle Tropnas, doutorada em experiência do utilizador, a Noustep transforma o stress dos viajantes no aeroporto em entreajuda: informação em direto, conselhos e comunidade.",
+  },
+  de: {
+    title: "Über Noustep: Geschichte, Mission und Team",
+    description: "2025 von Linelle Tropnas gegründet, promoviert in User Experience: Noustep verwandelt den Stress von Reisenden am Flughafen in gegenseitige Hilfe, mit Live-Infos, Tipps und Community.",
+  },
+  it: {
+    title: "Chi è Noustep: la storia, la missione e il team",
+    description: "Fondata nel 2025 da Linelle Tropnas, dottore di ricerca in esperienza utente, Noustep trasforma lo stress dei viaggiatori in aeroporto in aiuto reciproco: info in tempo reale, consigli e community.",
+  },
+};
 
 const About = () => {
   const navigate = useNavigate();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const seo = aboutSeo[language] ?? aboutSeo.fr;
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -15,6 +45,14 @@ const About = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>{seo.title}</title>
+        <meta name="description" content={seo.description} />
+        <meta property="og:title" content={seo.title} />
+        <meta property="og:description" content={seo.description} />
+        <meta name="twitter:title" content={seo.title} />
+        <meta name="twitter:description" content={seo.description} />
+      </Helmet>
       {/* Header */}
       <div className="sticky top-0 z-50 bg-background border-b">
         <div className="flex items-center justify-between p-4">
