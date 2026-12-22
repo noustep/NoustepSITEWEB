@@ -35,6 +35,13 @@ export const VERS_LE_SITE = ["tiktok-ugc"];
 export const PAGE_BOUTONS = ["tiktok-noustep"];
 export const NEWSLETTER_URL = "https://09c2728a.sibforms.com/serve/MUIFAHfAJb2KmfOz7qR4FhbgnwnS-D0eA7CN2h0d_iWyzrMoCJecyiswxwWstfYAQRQoRB3ZvlbzR_kls5Qv1N1VhhoYk7Q423jQpjVOKuSQDl1EmNlolMaiN8iZXpIUXaj-m3f3CRQz2ga3XXs83PJVwz2NQRkQG0DxPfFZN73WFJcwoZcw0bMvef53or3PSsgmE2AZh_4MQ57beA==";
 
+// Liens courts vers un formulaire (ex. noustep.com/checklist) : le clic est noté dans « link_clicks »
+// (compte = le nom court), puis la personne est envoyée vers le formulaire.
+export const LIENS_FORMULAIRES = {
+  // Checklist « 10 réflexes pour voyager serein » (formulaire Brevo, envoyé en DM après un commentaire AVION)
+  checklist: "https://09c2728a.sibforms.com/serve/MUIFALGarCXiwjkhkzdl6HMx683YaVzip6h-Up6vh7wIZKAP6EGRonHWSFATX2NyyQwMrtLDUAWCaZxPiAJtnB3hhs3_HU9WAJixyfcaAnEGsNtRcAChBhDsrWSgy0cPe0yGJG3CU3BBcl7koBx_Qkw-b-BTCAB2sEwHFRBBXns7U2in-gIbqLX0fYR0V-j8M23jpTgS7i4B-HK8ug==",
+};
+
 // Identifiants des stores (ne pas modifier).
 export const APPLE_APP_ID = "6757780767";
 export const APPLE_PROVIDER_TOKEN = "128418474"; // « pt » d'App Store Connect (le même pour toutes les campagnes)

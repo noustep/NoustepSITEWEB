@@ -189,6 +189,51 @@ console.log(`postbuild : ${routes.length} pages + 404 + redirection prêtes`);
     if (!COMPTES.includes(cible)) throw new Error(`Adresse courte vers un compte inconnu : ${cible}`);
   }
   console.log(`postbuild : ${COMPTES.length} liens en bio (/go/...) prêts`);
+
+  // Liens courts vers un formulaire (ex. noustep.com/checklist) : on note le clic, puis on part vers le formulaire.
+  const { LIENS_FORMULAIRES = {} } = await import("./liens-bio.mjs");
+  for (const [courte, url] of Object.entries(LIENS_FORMULAIRES)) {
+    if (!/^[a-z0-9-]{1,40}$/.test(courte)) throw new Error(`Adresse courte invalide : ${courte}`);
+    if (COMPTES.includes(courte) || courte in ADRESSES_COURTES) throw new Error(`Adresse courte déjà utilisée : ${courte}`);
+    if (!/^https:\/\//.test(url)) throw new Error(`Lien de formulaire invalide : ${courte}`);
+    const page = `<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Noustep — ma checklist</title>
+<style>body{font-family:system-ui,sans-serif;text-align:center;padding:30vh 20px 0;color:#111;margin:0}img{width:56px;height:56px;border-radius:14px}p{margin:14px 0 0;color:#555}a{display:inline-block;margin-top:24px;padding:12px 18px;border-radius:10px;background:#00d48a;color:#000;text-decoration:none;font-weight:600}</style>
+</head><body>
+<img src="/noustep-favicon.png" alt="Noustep">
+<p>Ouverture…</p>
+<a href="${url}">Continuer</a>
+<script>
+(function () {
+  var ua = navigator.userAgent || "";
+  var estIos = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var estAndroid = /Android/i.test(ua);
+  var estTablette = /iPad/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) || (estAndroid && !/Mobile/i.test(ua));
+  try {
+    fetch(${JSON.stringify(supabaseUrl + "/rest/v1/link_clicks")}, {
+      method: "POST", keepalive: true,
+      headers: { apikey: ${JSON.stringify(supabaseKey)}, Authorization: "Bearer " + ${JSON.stringify(supabaseKey)},
+                 "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({ compte: ${JSON.stringify(courte)}, store: "autre",
+        appareil: estTablette ? "tablette" : (estIos || estAndroid) ? "téléphone" : "ordinateur",
+        systeme: estIos ? "iPhone/iPad" : estAndroid ? "Android" : /Windows/i.test(ua) ? "Windows" : /Macintosh|Mac OS X/i.test(ua) ? "Mac" : /Linux/i.test(ua) ? "Linux" : "Autre",
+        app_source: /Instagram/i.test(ua) ? "Instagram" : /FBAN|FBAV|FB_IAB|FBIOS/i.test(ua) ? "Facebook" : /musical_ly|BytedanceWebview|TikTok/i.test(ua) ? "TikTok"
+          : /LinkedInApp/i.test(ua) ? "LinkedIn" : /Snapchat/i.test(ua) ? "Snapchat" : /Pinterest/i.test(ua) ? "Pinterest" : /Twitter/i.test(ua) ? "X" : "Navigateur",
+        langue: (navigator.language || "").slice(0, 20) || null,
+        fuseau: (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || null; } catch (e) { return null; } })() })
+    }).catch(function () {});
+  } catch (e) {}
+  location.replace(${JSON.stringify(url)}); // « keepalive » finit d'envoyer le clic en arrière-plan
+})();
+</script>
+</body></html>`;
+    mkdirSync(`dist/${courte}`, { recursive: true });
+    writeFileSync(`dist/${courte}/index.html`, page);
+  }
+  console.log(`postbuild : ${Object.keys(LIENS_FORMULAIRES).length} lien(s) vers un formulaire prêt(s)`);
 }
 
 // Site de test (dépôt NoustepWEBapp → test.noustep.com) : invisible pour les moteurs de recherche.
