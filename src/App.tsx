@@ -28,7 +28,10 @@ const defaultDescription =
 // Balises publiques par défaut ; /partners les remplace par ses propres contenus localisés.
 const PublicHead = () => {
   const { pathname } = useLocation();
-  const canonical = `https://noustep.com${pathname === "/" ? "/" : pathname}`;
+  // [SEO] Adresse officielle toujours sans « / » final : GitHub Pages sert aussi /about/ (le dossier),
+  // et Google choisissait cette variante comme adresse officielle (« Page en double »).
+  const path = pathname.replace(/\/+$/, "");
+  const canonical = `https://noustep.com${path === "" ? "/" : path}`;
 
   return (
     <Helmet>
