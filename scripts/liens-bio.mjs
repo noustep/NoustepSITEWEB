@@ -14,6 +14,7 @@ export const COMPTES = [
   "linkedin-linelle", // page personnelle LinkedIn de Linelle Tropnas
   "youtube",
   "facebook",
+  "facebook-ugc",
 ];
 
 // Adresses courtes affichées en bio → compte auquel le clic est attribué.
@@ -23,6 +24,7 @@ export const ADRESSES_COURTES = {
   insta: "instagram-ugc",
   appli: "tiktok-noustep",
   tiktok: "tiktok-ugc",
+  fb: "facebook-ugc",
 };
 
 // Comptes dont le lien envoie vers le site noustep.com au lieu du store
