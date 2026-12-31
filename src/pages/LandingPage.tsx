@@ -109,17 +109,17 @@ const faqItems = [
     questionDe: "Ist die App kostenlos?",
     questionIt: "L’app è gratuita?",
     answerFr:
-      "Oui, Noustep est 100 % gratuit pour les voyageurs : aucun abonnement, aucun achat dans l’application. Téléchargez l’application, recherchez vos vols et échangez librement avec les autres voyageurs. Toutes les fonctionnalités sont incluses, y compris les questions posées en privé aux agents d’escale et aux hôtesses de l’air.",
+      "Bonne nouvelle, Noustep est 100 % gratuit : aucun abonnement, aucun achat dans l’application. Téléchargez l’application, recherchez vos vols et échangez librement avec les autres voyageurs.",
     answerEn:
-      "Yes, Noustep is 100% free for travellers: no subscription, no in-app purchases. Download the app, search for your flights and chat freely with other travellers. Every feature is included, including asking ground staff and flight attendants questions privately.",
+      "Good news: Noustep is 100% free. No subscription, no in-app purchases. Download the app, search for your flights and chat freely with other travellers.",
     answerEs:
-      "Sí, Noustep es 100 % gratuito para los viajeros: sin suscripción ni compras dentro de la aplicación. Descarga la aplicación, busca tus vuelos e interactúa libremente con otros viajeros. Todas las funciones están incluidas, también la posibilidad de plantear tus preguntas en privado a los agentes de escala y a las azafatas.",
+      "¡Buenas noticias! Noustep es 100 % gratuito: sin suscripción ni compras dentro de la aplicación. Descarga la aplicación, busca tus vuelos e interactúa libremente con otros viajeros.",
     answerPt:
-      "Sim, o Noustep é 100 % gratuito para os viajantes: sem subscrição nem compras na aplicação. Descarregue a aplicação, pesquise os seus voos e interaja livremente com outros viajantes. Todas as funcionalidades estão incluídas, incluindo a possibilidade de fazer perguntas em privado a agentes de escala e comissárias de bordo.",
+      "Boas notícias: o Noustep é 100 % gratuito, sem subscrição nem compras na aplicação. Descarregue a aplicação, pesquise os seus voos e interaja livremente com outros viajantes.",
     answerDe:
-      "Ja, Noustep ist für Reisende zu 100 % kostenlos: kein Abo, keine In-App-Käufe. Laden Sie die App herunter, suchen Sie nach Ihren Flügen und tauschen Sie sich ungezwungen mit anderen Reisenden aus. Alle Funktionen sind enthalten, auch die Möglichkeit, Ihre Fragen privat an Bodenpersonal und Flugbegleiter zu stellen.",
+      "Gute Nachricht: Noustep ist zu 100 % kostenlos – kein Abo, keine In-App-Käufe. Laden Sie die App herunter, suchen Sie nach Ihren Flügen und tauschen Sie sich ungezwungen mit anderen Reisenden aus.",
     answerIt:
-      "Sì, Noustep è gratuito al 100 % per i viaggiatori: nessun abbonamento, nessun acquisto in-app. Scarica l’app, cerca i tuoi voli e interagisci liberamente con gli altri viaggiatori. Tutte le funzionalità sono incluse, compresa la possibilità di porre domande in privato agli addetti ai servizi di terra e alle assistenti di volo.",
+      "Buone notizie: Noustep è gratuito al 100 %, senza abbonamenti né acquisti in-app. Scarica l’app, cerca i tuoi voli e interagisci liberamente con gli altri viaggiatori.",
   },
   {
     questionFr: "Dans quels aéroports Noustep est-il disponible ?",
