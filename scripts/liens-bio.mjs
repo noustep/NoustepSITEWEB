@@ -32,7 +32,7 @@ export const ADRESSES_COURTES = {
 export const VERS_LE_SITE = ["tiktok-ugc"];
 
 // Comptes dont le lien affiche une petite page à 2 boutons (app + newsletter), sans redirection.
-export const PAGE_BOUTONS = ["tiktok-noustep"];
+export const PAGE_BOUTONS = ["tiktok-noustep", "youtube"];
 export const NEWSLETTER_URL = "https://09c2728a.sibforms.com/serve/MUIFAHfAJb2KmfOz7qR4FhbgnwnS-D0eA7CN2h0d_iWyzrMoCJecyiswxwWstfYAQRQoRB3ZvlbzR_kls5Qv1N1VhhoYk7Q423jQpjVOKuSQDl1EmNlolMaiN8iZXpIUXaj-m3f3CRQz2ga3XXs83PJVwz2NQRkQG0DxPfFZN73WFJcwoZcw0bMvef53or3PSsgmE2AZh_4MQ57beA==";
 
 // Liens courts vers un formulaire (ex. noustep.com/checklist) : le clic est noté dans « link_clicks »

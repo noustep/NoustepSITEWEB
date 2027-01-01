@@ -155,6 +155,14 @@ console.log(`postbuild : ${routes.length} pages + 404 + redirection prêtes`);
   // « Télécharger l'app » : on enlève l'écran → le site noustep.com (déjà chargé dessous) apparaît.
   document.getElementById("nsbio-app").addEventListener("click", function (ev) {
     try { ${envoyer('"app"')} } catch (e) {}
+    // Hors TikTok, sur téléphone : ouverture directe du bon store (avec l'étiquette du compte).
+    var dansTikTok = /musical_ly|BytedanceWebview|TikTok/i.test(ua);
+    if (!dansTikTok && (estIos || estAndroid)) {
+      ev.preventDefault();
+      location.href = estIos ? ${JSON.stringify(ios)} : ${JSON.stringify(android)};
+      return;
+    }
+    // Dans TikTok (qui bloque les stores) ou sur ordinateur : on enlève l'écran et le site apparaît.
     ev.preventDefault();
     ecran.style.display = "none";
     document.documentElement.style.overflow = "";
