@@ -32,11 +32,10 @@ const CookiePolicy = () => {
         <div className="prose prose-sm max-w-none text-black font-baloo space-y-6">
           <p className="text-sm text-muted-foreground">
             {t("cookies.lastUpdate")}:{" "}
-            {new Date().toLocaleDateString(language === "it" ? "it-IT" : language === "fr" ? "fr-FR" : "en-US", {
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-            })}
+            {/* [Cookies] Publicités Google retirées de l'application : date fixe (1er janvier 2027). */}
+            <time dateTime="2027-01-01">
+              {new Intl.DateTimeFormat(language, { year: "numeric", month: "long", day: "numeric" }).format(new Date("2027-01-01T12:00:00"))}
+            </time>
           </p>
 
           {/* Section 1 */}
@@ -112,17 +111,6 @@ const CookiePolicy = () => {
                 <p className="mt-2 text-sm text-muted-foreground italic">{t("cookies.section2.analytics.note")}</p>
               </div>
 
-              <div className="mt-4">
-                <h4 className="font-semibold text-black">{t("cookies.section2.advertising.title")}</h4>
-                <p className="mt-1">{t("cookies.section2.advertising.intro")}</p>
-                <ul className="list-disc pl-6 mt-2 space-y-1">
-                  <li>{t("cookies.section2.advertising.item1")}</li>
-                  <li>{t("cookies.section2.advertising.item2")}</li>
-                  <li>{t("cookies.section2.advertising.item3")}</li>
-                  <li>{t("cookies.section2.advertising.item4")}</li>
-                </ul>
-                <p className="mt-2 text-sm text-muted-foreground italic">{t("cookies.section2.advertising.note")}</p>
-              </div>
             </div>
           </section>
 
@@ -250,68 +238,6 @@ const CookiePolicy = () => {
               </p>
             </div>
 
-            <div className="mt-6">
-              <h3 className="text-lg font-semibold text-black mb-3">{t("cookies.section3.advertisingTitle")}</h3>
-              <div className="overflow-x-auto rounded-lg border">
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead className="font-semibold">{t("cookies.table.name")}</TableHead>
-                      <TableHead className="font-semibold">{t("cookies.table.issuer")}</TableHead>
-                      <TableHead className="font-semibold">{t("cookies.table.purpose")}</TableHead>
-                      <TableHead className="font-semibold">{t("cookies.table.duration")}</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    <TableRow>
-                      <TableCell className="font-mono text-sm">IDE</TableCell>
-                      <TableCell>Google (AdMob)</TableCell>
-                      <TableCell>{t("cookies.advertising.ide")}</TableCell>
-                      <TableCell>{t("cookies.advertising.ideDuration")}</TableCell>
-                    </TableRow>
-                    <TableRow>
-                      <TableCell className="font-mono text-sm">DSID</TableCell>
-                      <TableCell>Google (AdMob)</TableCell>
-                      <TableCell>{t("cookies.advertising.dsid")}</TableCell>
-                      <TableCell>{t("cookies.advertising.dsidDuration")}</TableCell>
-                    </TableRow>
-                    <TableRow>
-                      <TableCell className="font-mono text-sm">NID</TableCell>
-                      <TableCell>Google (AdMob)</TableCell>
-                      <TableCell>{t("cookies.advertising.nid")}</TableCell>
-                      <TableCell>{t("cookies.advertising.nidDuration")}</TableCell>
-                    </TableRow>
-                    <TableRow>
-                      <TableCell className="font-mono text-sm">CONSENT</TableCell>
-                      <TableCell>Google (AdMob)</TableCell>
-                      <TableCell>{t("cookies.advertising.consent")}</TableCell>
-                      <TableCell>{t("cookies.advertising.consentDuration")}</TableCell>
-                    </TableRow>
-                    <TableRow>
-                      <TableCell className="font-mono text-sm">1P_JAR</TableCell>
-                      <TableCell>Google (AdMob)</TableCell>
-                      <TableCell>{t("cookies.advertising.1pjar")}</TableCell>
-                      <TableCell>{t("cookies.advertising.1pjarDuration")}</TableCell>
-                    </TableRow>
-                  </TableBody>
-                </Table>
-              </div>
-              <p className="mt-3 text-sm text-muted-foreground">
-                <strong>{t("cookies.section3.admobNote")}</strong> {t("cookies.section3.admobText")}{" "}
-                <a
-                  href={
-                    language === "fr"
-                      ? "https://policies.google.com/privacy?hl=fr"
-                      : language === "it" ? "https://policies.google.com/privacy?hl=it" : "https://policies.google.com/privacy?hl=en"
-                  }
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-link-green underline"
-                >
-                  {t("cookies.section3.admobLink")}
-                </a>
-              </p>
-            </div>
           </section>
 
           {/* Section 4 */}
@@ -390,7 +316,6 @@ const CookiePolicy = () => {
                 <li>{t("cookies.section4.oppositionItem1")}</li>
                 <li>{t("cookies.section4.oppositionItem2")}</li>
                 <li>{t("cookies.section4.oppositionItem3")}</li>
-                <li>{t("cookies.section4.oppositionItem4")}</li>
               </ul>
             </div>
 
