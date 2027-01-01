@@ -29,7 +29,7 @@ const PrivacyPolicy = () => {
         <h1 className="text-2xl font-bold text-black mb-6 font-baloo">{t('privacy_policy.title')}</h1>
 
         <div className="prose prose-sm max-w-none text-black font-baloo">
-          <p className="text-base text-gray-600">{t('privacy_policy.last_updated')} : {new Date().toLocaleDateString(language === "it" ? "it-IT" : language === "fr" ? "fr-FR" : "en-US", { year: "numeric", month: "long", day: "numeric" })}</p>
+          <p className="text-base text-gray-600">{t('privacy_policy.last_updated')} : {/* [Confidentialité] Date fixe : Google AdMob retiré, contenus partenaires décrits (1er janvier 2027). */}<time dateTime="2027-01-01">{new Intl.DateTimeFormat(language, { year: "numeric", month: "long", day: "numeric" }).format(new Date("2027-01-01T12:00:00"))}</time></p>
 
           <p>
             {t('privacy_policy.intro1')}
@@ -99,7 +99,6 @@ const PrivacyPolicy = () => {
             <li>{t('privacy_policy.section4.item2')}</li>
             <li>{t('privacy_policy.section4.item3')}</li>
             <li>{t('privacy_policy.section4.item4')}</li>
-            <li>{t('privacy_policy.section4.item5')}</li>
             <li>{t('privacy_policy.section4.item6')}</li>
           </ul>
           <p>{t('privacy_policy.section4.note')}</p>
@@ -140,9 +139,6 @@ const PrivacyPolicy = () => {
             </li>
             <li>
               <strong>{t('privacy_policy.section6.item5')}</strong>{t('privacy_policy.section6.item5text')}
-            </li>
-            <li>
-              <strong>{t('privacy_policy.section6.item6')}</strong>{t('privacy_policy.section6.item6text')}
             </li>
           </ul>
           <p className="mb-12">
