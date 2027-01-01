@@ -23,7 +23,7 @@ console.log(`postbuild : ${routes.length} pages + 404 + redirection prêtes`);
 // Liens en bio (noustep.com/go/<compte>) : voir scripts/liens-bio.mjs
 {
   const { readFileSync } = await import("node:fs");
-  const { COMPTES, ADRESSES_COURTES, VERS_LE_SITE, PAGE_BOUTONS, NEWSLETTER_URL, APPLE_APP_ID, APPLE_PROVIDER_TOKEN, ANDROID_PACKAGE } = await import("./liens-bio.mjs");
+  const { COMPTES, ADRESSES_COURTES, VERS_LE_SITE, PAGE_BOUTONS, LIENS_FORMULAIRES: FORMULAIRES, APPLE_APP_ID, APPLE_PROVIDER_TOKEN, ANDROID_PACKAGE } = await import("./liens-bio.mjs");
   const client = readFileSync("src/integrations/supabase/client.ts", "utf8");
   const supabaseUrl = client.match(/SUPABASE_URL\s*=\s*"([^"]+)"/)[1];
   const supabaseKey = client.match(/SUPABASE_PUBLISHABLE_KEY\s*=\s*"([^"]+)"/)[1];
@@ -131,8 +131,8 @@ console.log(`postbuild : ${routes.length} pages + 404 + redirection prêtes`);
 <h1>Noustep</h1>
 <p>Le « Waze » de l'aéroport ✈️</p>
 <a class="nsbio-app" id="nsbio-app" href="https://noustep.com/">📲 Télécharger l'app Noustep</a>
-<a class="nsbio-news" id="nsbio-news" href="${NEWSLETTER_URL}">💌 Astuces d'experts par newsletter</a>
-<iframe id="nsbio-form" title="Inscription à la newsletter Noustep"></iframe>
+<a class="nsbio-news" id="nsbio-news" href="${FORMULAIRES.checklist}">💌 Recevoir ma checklist voyage</a>
+<iframe id="nsbio-form" title="Recevoir ma checklist voyage Noustep"></iframe>
 </div></div>
 <script>
 (function () {
@@ -165,7 +165,7 @@ console.log(`postbuild : ${routes.length} pages + 404 + redirection prêtes`);
     try { ${envoyer('"newsletter"')} } catch (e) {}
     ev.preventDefault();
     var f = document.getElementById("nsbio-form");
-    if (!f.src) f.src = ${JSON.stringify(NEWSLETTER_URL)};
+    if (!f.src) f.src = ${JSON.stringify(FORMULAIRES.checklist)}; // formulaire Brevo de la checklist
     f.style.display = "block";
     this.style.display = "none";
     f.scrollIntoView({ behavior: "smooth", block: "start" });
