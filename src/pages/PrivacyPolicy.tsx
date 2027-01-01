@@ -140,6 +140,10 @@ const PrivacyPolicy = () => {
             <li>
               <strong>{t('privacy_policy.section6.item5')}</strong>{t('privacy_policy.section6.item5text')}
             </li>
+            {/* [Confidentialité] Durée de conservation de la mesure des contenus partenaires (validée le 1er janvier 2027). */}
+            <li>
+              <strong>{t('privacy_policy.section6.item6')}</strong>{t('privacy_policy.section6.item6text')}
+            </li>
           </ul>
           <p className="mb-12">
             {t('privacy_policy.section6.outro')}

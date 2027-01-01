@@ -1161,5 +1161,7 @@
   "delete_account.errors.expired": "The code has expired. Please request a new code.",
   "delete_account.errors.generic": "An error occurred. Please try again.",
   "downloadApp.title": "Download Noustep",
-  "downloadApp.description": "To access all features, download the Noustep mobile app."
+  "downloadApp.description": "To access all features, download the Noustep mobile app.",
+  "privacy_policy.section6.item6": "Partner content measurement:",
+  "privacy_policy.section6.item6text": " views and clicks are kept for a maximum of 25 months, then deleted or anonymised. The overall statistics shared with partners do not allow you to be identified."
 }

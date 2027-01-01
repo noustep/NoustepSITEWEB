@@ -1161,5 +1161,7 @@
   "delete_account.errors.expired": "Der Code ist abgelaufen. Bitte fordern Sie einen neuen Code an.",
   "delete_account.errors.generic": "Es ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.",
   "downloadApp.title": "Noustep herunterladen",
-  "downloadApp.description": "Um auf alle Funktionen zuzugreifen, laden Sie die Noustep Mobile App herunter."
+  "downloadApp.description": "Um auf alle Funktionen zuzugreifen, laden Sie die Noustep Mobile App herunter.",
+  "privacy_policy.section6.item6": "Messung der Partnerinhalte:",
+  "privacy_policy.section6.item6text": " Aufrufe und Klicks werden höchstens 25 Monate lang gespeichert und danach gelöscht oder anonymisiert. Die an Partner übermittelten Gesamtstatistiken lassen keine Rückschlüsse auf Ihre Person zu."
 }

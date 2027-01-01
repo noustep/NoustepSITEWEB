@@ -1162,5 +1162,7 @@
   "delete_account.errors.generic": "Si è verificato un errore. Riprova.",
   "downloadApp.title": "Scarica Noustep",
   "downloadApp.description": "Per usufruire di tutte le funzionalità, scarica l'app mobile Noustep.",
-  "menu.updateSuccessEmail": "Il tuo indirizzo email è stato aggiornato. Verifica il tuo nuovo indirizzo email per confermare la modifica."
+  "menu.updateSuccessEmail": "Il tuo indirizzo email è stato aggiornato. Verifica il tuo nuovo indirizzo email per confermare la modifica.",
+  "privacy_policy.section6.item6": "Misurazione dei contenuti dei partner:",
+  "privacy_policy.section6.item6text": " le visualizzazioni e i clic sono conservati per un massimo di 25 mesi, poi cancellati o resi anonimi. Le statistiche complessive trasmesse ai partner non consentono di identificarti."
 }
